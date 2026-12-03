@@ -1,9 +1,35 @@
+/**
+ * Last documentation comparison: 2026-12-03.
+ * Latest stable Directory Opus release at comparison: 13.25 (2026-08-21).
+ * Object index coverage: complete; member-level comparison: partial (see definition-audit.csv).
+ * Official scripting reference: https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects
+ */
+
 type DOpusCurrency = number;
+
+/**
+ * Shared structural type for native enumerable collections with indexed access.
+ * No JavaScript Array methods or undocumented count property are assumed.
+ */
+interface DOpusCollection<T> {
+
+	/**
+	 * Item at the given index.
+	 */
+	readonly [index: number]: T;
+
+	/**
+	 * COM default-property access by index.
+	 */
+	(index: number): T;
+
+}
 
 /**
  * If a script add-in provides an OnAboutScript method, it is passed an AboutData object when invoked via the user clicking the About button in Preferences.
  *
  * @see {DOpusOnAboutScript}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:aboutdata
  */
 interface DOpusAboutData {
 
@@ -18,6 +44,7 @@ interface DOpusAboutData {
  * If a script add-in implements the OnActivateLister event, the method receives an ActivateListerData whenever the window activation state of a Lister changes.
  *
  * @see {DOpusOnActivateLister}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:activatelisterdata
  */
 interface DOpusActivateListerData {
 
@@ -46,6 +73,7 @@ interface DOpusActivateListerData {
  * If a script add-in implements the OnActivateTab event, the method receives an ActivateTabData object whenever the activation state of a tab changes.
  *
  * @see {DOpusOnActivateTab}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:activatetabdata
  */
 interface DOpusActivateTabData {
 
@@ -71,9 +99,87 @@ interface DOpusActivateTabData {
 }
 
 /**
+ * Creates buttons for a dynamic toolbar.
+ *
+ * @see {DOpusButtonData}
+ * @see {DOpusAddButtonsData}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:addbuttonhelper
+ */
+interface DOpusAddButtonHelper {
+
+	/**
+	 * Adds an ordinary button.
+	 */
+	addButton(): DOpusButtonData;
+
+	/**
+	 * Adds a menu.
+	 */
+	addMenu(): DOpusButtonData;
+
+	/**
+	 * Adds a menu button.
+	 */
+	addMenuButton(): DOpusButtonData;
+
+	/**
+	 * Adds a three-button control.
+	 */
+	addThreeButton(): DOpusButtonData;
+
+}
+
+/**
+ * Data supplied to a script when it adds dynamic toolbar buttons.
+ *
+ * @see {DOpusAddButtonHelper}
+ * @see {DOpusButtonData}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:addbuttonsdata
+ */
+interface DOpusAddButtonsData {
+
+	/**
+	 * Arguments supplied to the dynamic button command.
+	 */
+	readonly args: DOpusArgs;
+
+	/**
+	 * Builder for the generated buttons.
+	 */
+	readonly buttons: DOpusAddButtonHelper;
+
+	/**
+	 * Command line used to invoke the script.
+	 */
+	readonly cmdline: string;
+
+	/**
+	 * Identifies the embedded context, if applicable.
+	 */
+	readonly embedded: string;
+
+	/**
+	 * The associated Lister, or zero.
+	 */
+	readonly lister: DOpusLister | 0;
+
+	/**
+	 * The associated viewer, or zero.
+	 */
+	readonly viewer: DOpusViewer | 0;
+
+	/**
+	 * Name of the invoked method (documented in the 13.16 release notes).
+	 */
+	readonly method: string;
+
+}
+
+/**
  * The AddCmdData object is passed to the OnAddCommands event in a script add-in . The script can use this to add internal commands using the AddCommand method.
  *
  * @see {DOpusOnAddCommands}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:addcmddata
  */
 interface DOpusAddCmdData {
 
@@ -86,6 +192,9 @@ interface DOpusAddCmdData {
 
 /**
  * The AddColData object is passed to the OnAddColumns event in a script add-in . The script can use this to add columns using the AddColumn method.
+ *
+ * @see {DOpusScriptColumn}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:addcoldata
  */
 interface DOpusAddColData {
 
@@ -97,9 +206,20 @@ interface DOpusAddColData {
 }
 
 /**
+ * Opaque event data for OnAddConfigPages. Pass it to Dialog.addConfigPages().
+ *
+ * @see {DOpusDialog}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:addconfigpagesdata
+ */
+interface DOpusAddConfigPagesData {
+
+}
+
+/**
  * If a script add-in implements the OnAfterFolderChange event, the method receives an AfterFolderChangeData object once the folder read is complete.
  *
  * @see {DOpusOnAfterFolderChange}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:afterfolderchangedata
  */
 interface DOpusAfterFolderChangeData {
 
@@ -144,6 +264,7 @@ interface DOpusAfterFolderChangeData {
  * An Alias object represents a defined folder alias . It is retrieved by enumerating or indexing the Aliases object.
  *
  * @see {DOpusAliases}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:alias
  *
  * @returns {string} Returns the name of the alias.
  */
@@ -165,6 +286,7 @@ interface DOpusAlias extends String {
  * The Aliases object holds a collection of all the defined folder aliases . It is retrieved from the DOpus .aliases method.
  *
  * @see {DOpusConstructor}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:aliases
  *
  * @returns {DOpusAlias} You can enumerate the Aliases object, or query the value of an individual alias by name (e.g. DOpus.Output(DOpus.aliases("desktop").path);)
  */
@@ -205,6 +327,7 @@ interface DOpusArgsHelper {
  * The Args object is passed to a script when it is invoked via a command, via the Func .args property. It is used when a command added by a script has a command line template and provides access to any arguments provided on the command line.
  *
  * @see {DOpusFunc}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:args
  */
 interface DOpusArgs {
 
@@ -235,6 +358,7 @@ interface DOpusArgs {
  * The AudioCoverArt object provides access to an audio file's embedded cover art. It is obtained through the AudioMeta .coverart property.
  *
  * @see {DOpusAudioMeta}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:audiocoverart
  *
  * @returns {string} Returns a string indicating the intended use for this cover art. Possible values are:
  *
@@ -293,6 +417,7 @@ interface DOpusAudioCoverArt extends String {
  * The AudioMeta object is retrieved from the Metadata .audio or Metadata .audio_text properties. It provides access to metadata relating to sound files.
  *
  * @see {DOpusMetadata}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:audiometa
  */
 interface DOpusAudioMeta {
 
@@ -447,6 +572,7 @@ interface DOpusAudioMeta {
 /**
  * If a script add-in implements the OnBeforeFolderChange event, the method receives a BeforeFolderChangeData object before the new folder is read.
  * @see {DOpusOnBeforeFolderChange}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:beforefolderchangedata
  */
 interface DOpusBeforeFolderChangeData {
 
@@ -491,6 +617,7 @@ interface DOpusBeforeFolderChangeData {
  * You can read and write individual bytes within the Blob by indexing the byte offset starting from 0. For example, my_blob(5) = 128 would set the value of the sixth byte in the blob to 128.
  *
  * @see {DOpusFile}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:blob
  */
 interface DOpusBlob {
 
@@ -590,6 +717,10 @@ interface DOpusBlob {
  * 5. Poll the abort property to check for user abort if desired.
  *
  * 6. Call the Destroy method to remove the busy indicator when the job is complete.
+ *
+ * @see {DOpusFactoryConstructor}
+ * @see {DOpusTab}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:busyindicator
  */
 interface DOpusBusyIndicator {
 
@@ -632,6 +763,7 @@ interface DOpusBusyIndicator {
 /**
  * The ClickData object is passed to the OnClick method in a script function.
  * @see {DOpusOnClick}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:clickdata
  */
 interface DOpusClickData {
 
@@ -643,8 +775,29 @@ interface DOpusClickData {
 }
 
 /**
+ * Data passed to OnClipboardChange.
+ *
+ * @see {DOpusConstructor}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:clipboardchangedata
+ */
+interface DOpusClipboardChangeData {
+
+	/**
+	 * Clipboard change count.
+	 */
+	readonly count: number;
+
+	/**
+	 * Whether the clipboard contains files.
+	 */
+	readonly has_files: boolean;
+
+}
+
+/**
  * If a script add-in implements the OnCloseLister event, the method receives a CloseListerData object before a Lister is closed.
  * @see {DOpusOnCloseLister}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:closelisterdata
  */
 interface DOpusCloseListerData {
 
@@ -677,6 +830,7 @@ interface DOpusCloseListerData {
 /**
  * If a script add-in implements the OnCloseTab event, the method receives a CloseTabData object when a tab is closed.
  * @see {DOpusOnCloseTab}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:closetabdata
  */
 interface DOpusCloseTabData {
 
@@ -699,6 +853,7 @@ interface DOpusCloseTabData {
 /**
  * The Column object represents an information column displayed in a tab (e.g. name, size, attributes, etc). A collection of Column objects can be retrieved from the Format .columns property.
  * @see {DOpusFormat}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:column
  *
  * @returns {string} Returns the name of the column.
  */
@@ -762,9 +917,40 @@ interface DOpusColumn extends String {
 }
 
 /**
+ * A highlighted column value.
+ *
+ * @see {DOpusHighlightedColumns}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:columnvalue
+ */
+interface DOpusColumnValue {
+
+	/**
+	 * Column identifier.
+	 */
+	readonly column: string;
+
+	/**
+	 * Column display label.
+	 */
+	readonly label: string;
+
+	/**
+	 * Column value.
+	 */
+	readonly value: string;
+
+}
+
+/**
  * The Command object is used by a script to run Opus commands. Any command that you can run from a button or hotkey you can run from a script - a script can even run commands added by other scripts . Fundamentally, using the Command object is similar to configuring an Opus button. You add one or more command lines to the object just the same as you add one or more command lines to a button's function. You can tell it which files and folders to act upon, and you can use the various methods and properties of the object to modify the behavior of the command. Once the object has been initialized you can use the Run or RunCommand methods to invoke the command.
  *
  * A Command object can be created by the DOpusFactory.Command method. By default, this object has no source, destination, files to operate on, etc. - you must use the appropriate methods to configure the command before running it. You can also retrieve a Command object from the Func .command property, and in this case the source, destination, files to operate on and several other properties are pre-initialized for you.
+ *
+ * @see {DOpusFactoryConstructor}
+ * @see {DOpusFunc}
+ * @see {DOpusProgress}
+ * @see {DOpusResults}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:command
  */
 interface DOpusCommand {
 
@@ -791,7 +977,7 @@ interface DOpusCommand {
 	/**
 	 * Returns a collection of all Item objects that represent the files and folders this command is to act upon. You can not modify this collection directly - instead you can use the various methods (ClearFiles, SetFiles, AddFile, RemoveFile, etc.) to modify the list of items to act upon.
 	 */
-	readonly files: DOpusItem;
+	readonly files: DOpusItems;
 
 	/**
 	 * Returns the number of instruction lines added to the command.
@@ -835,7 +1021,7 @@ interface DOpusCommand {
 	 *
 	 * You can also pass a Vector of Item or Path objects, or of strings (full paths), instead of a collection.
 	 */
-	addFiles(): number;
+	addFiles(items: DOpusItems | DOpusVector<DOpusItem | DOpusPath | string> | DOpusStringSet | DOpusUnorderedSet): number;
 
 	/**
 	 * Adds the contents of the clipboard to the collection of items this command is to act upon. This method supports both files and file paths copied to the clipboard as text. The return value is the new number of items in the collection.
@@ -849,12 +1035,12 @@ interface DOpusCommand {
 	 *
 	 * The return value is the new number of items in the collection.
 	 */
-	addFilesFromFile(path?: string, encoding?: string): number;
+	addFilesFromFile(path?: string | DOpusPath, encoding?: string): number;
 
 	/**
 	 * Adds the contents of the specified folder to the collection of items this command is to act upon. You can pass the folder's path as either a string or a Path object. You can also append a wildcard pattern to the path to only add files matching the specified pattern.
 	 */
-	addFilesFromFolder(path?: string): number;
+	addFilesFromFolder(path?: string | DOpusPath): number;
 
 	/**
 	 * Adds the specified instruction line to the command that this object will run. The AddLine method lets you build up complicated multiple line commands - add each line in turn and then run the command using the Run method. For a single line command it is simpler to use the RunCommand method.
@@ -908,7 +1094,7 @@ interface DOpusCommand {
 	/**
 	 * Removes the specified file from the Item collection. You can pass the file's path as either a string or a Path object. You can also pass the Item itself, or its index (starting from 0) within the collection. The return value is the new number of items in the collection.
 	 */
-	removeFile(path?: string | DOpusPath, item?: DOpusItem, index?: number): number;
+	removeFile(pathOrItemOrIndex: string | DOpusPath | DOpusItem | number): number;
 
 	/**
 	 * Runs the command that has been built up with this object. The return value indicates whether or not the command ran successfully. Zero indicates the command could not be run or was aborted; any other number indicates the command was run for at least some files. (Note that this is not the "exit code" for external commands. For external commands it only indicates whether or not Opus launched the command. If you need the exit code of an external command, use the WScript.Shell Run or Exec methods to run the command.) You can use the Results property to find out more information about the results of the command, and also discover which files (if any) failed using the failed property of each Item in the files collection.
@@ -923,7 +1109,7 @@ interface DOpusCommand {
 	/**
 	 * Sets the command's destination to the specified path. You can provide the path as either a string or a Path object. Calling this method clears the destination tab property from the command.
 	 */
-	setDest(path?: string): void;
+	setDest(path?: string | DOpusPath): void;
 
 	/**
 	 * Sets the command's destination to the specified tab. The destination path will be initialized from the tab automatically (so you don't need to call SetDest as well as SetDestTab).
@@ -933,7 +1119,7 @@ interface DOpusCommand {
 	/**
 	 * Configures the command to use the files in the specified Item collection as the items the command will act upon.You can also pass a Vector of Item objects instead of a collection.
 	 */
-	setFiles(): void;
+	setFiles(items: DOpusItems | DOpusVector<DOpusItem | DOpusPath | string> | DOpusStringSet | DOpusUnorderedSet): void;
 
 	/**
 	 * Turns on a modifier for this command. The supported modifiers are a subset of the full list of command modifiers:
@@ -959,7 +1145,7 @@ interface DOpusCommand {
 	/**
 	 * Sets the command's source to the specified path. You can provide the path as either a string or a Path object. Calling this method clears the source tab property from the command.
 	 */
-	setSource(path?: string): void;
+	setSource(path?: string | DOpusPath): void;
 
 	/**
 	 * Sets the command's source to the specified tab. The source path will be initialized from the tab automatically (so you don't need to call SetSource as well as SetSourceTab).
@@ -976,15 +1162,76 @@ interface DOpusCommand {
 	 */
 	updateToggle(): void;
 
+	/**
+	 * Controls logging of file changes.
+	 */
+	logchanges: boolean;
+
+	/**
+	 * Clears the command filter.
+	 */
+	clearFilter(): void;
+
+	/**
+	 * Diverts clipboard output to a variable.
+	 */
+	divertClipboard(varname: string): void;
+
+	/**
+	 * Runs the command asynchronously.
+	 */
+	runAsync(): number;
+
+	/**
+	 * Runs an instruction asynchronously.
+	 */
+	runCommandAsync(instruction: string): number;
+
+	/**
+	 * Sets the command filter.
+	 */
+	setFilter(filter: string | DOpusFilter): void;
+
+	/**
+	 * Tests command state.
+	 */
+	testCommandState(command: string, flags?: string): boolean;
+
 }
 
 declare var Command: DOpusCommand;
 
 /**
- * If a script add-in implements the OnScriptConfigChange event, the method receives a ConfigChangeData object whenever the user modifies the script's configuration via the Preferences editor.
- * @see {DOpusOnScriptConfigChange}
+ * Data passed to OnConfigBackup.
+ *
+ * @see {DOpusPath}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:configbackupdata
  */
-interface DOpusConfigChangeData {
+interface DOpusConfigBackupData {
+
+	/**
+	 * Staging directory for the backup.
+	 */
+	readonly location: DOpusPath;
+
+	/**
+	 * Destination directory.
+	 */
+	readonly output_dir: DOpusPath;
+
+	/**
+	 * Destination filename.
+	 */
+	readonly output_name: string;
+
+}
+
+/**
+ * If a script add-in implements the OnScriptConfigChange event, the method receives a ScriptConfigChangeData object whenever the user modifies the script's configuration via the Preferences editor.
+ * @see {DOpusOnScriptConfigChange}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:scriptconfigchangedata
+ */
+interface DOpusScriptConfigChangeData {
 
 	/**
 	 * Returns a Vector containing the names of the configuration items that were modified.
@@ -994,8 +1241,45 @@ interface DOpusConfigChangeData {
 }
 
 /**
+ * Data passed to OnConfigRestore.
+ *
+ * @see {DOpusPath}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:configrestoredata
+ */
+interface DOpusConfigRestoreData {
+
+	/**
+	 * Restore staging directory, available in the before phase.
+	 */
+	readonly location?: DOpusPath;
+
+	/**
+	 * Restore phase.
+	 */
+	readonly step: 'before' | 'after';
+
+}
+
+/**
+ * Data passed to OnConfigureScript.
+ *
+ * @see {DOpusScript}
+ * @see {DOpusDialog}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:configurescriptdata
+ */
+interface DOpusConfigureScriptData {
+
+	/**
+	 * Parent window handle for a dialog.
+	 */
+	readonly window: number;
+
+}
+
+/**
  * The Control object represents a control on a script dialog ; it lets you read and modify a control's value (and contents). Use the Dialog .Control method to obtain a Control object.
  * @see {DOpusDialog}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:control
  */
 interface DOpusControl {
 
@@ -1248,6 +1532,7 @@ interface DOpusControl {
  * * **Drop-down list** - the variable type must be a Vector with an int as the first element (to specify the default selection), and strings for the remaining elements.
  *
  * @see {DOpusGetNewNameData}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:customfielddata
  */
 interface DOpusCustomFieldData extends Object {
 }
@@ -1258,6 +1543,7 @@ interface DOpusCustomFieldData extends Object {
  * You can create a new Date object using the DOpusFactory .Date method.
  *
  * @see {DOpusItem}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:date
  *
  * @returns {Date} Returns a VT_DATE representing the value of this Date object (excluding the milliseconds).
  */
@@ -1301,7 +1587,7 @@ interface DOpusDate extends Date {
 	/**
 	 * Get or set the year value of the date.
 	 */
-	readonly year: number;
+	year: number;
 
 	/**
 	 * Adds the specified value to the date. The interpretation of the specified value is controlled by the type string:
@@ -1320,7 +1606,7 @@ interface DOpusDate extends Date {
 	/**
 	 * Returns a new Date object set to the same date as this one.
 	 */
-	clone(): Date;
+	clone(): DOpusDate;
 
 	/**
 	 * Compares this date against the other date. The return value will be **0** (equal), **1** (greater) or **-1** (less).
@@ -1332,7 +1618,7 @@ interface DOpusDate extends Date {
 	 * * **t** - compare times only
 	 * * **d** - compare dates only
 	 */
-	compare(other?: Date, type?: string, tolerance?: number): number;
+	compare(other?: Date | DOpusDate, type?: string, tolerance?: number): number;
 
 	/**
 	 * Returns a formatted date or time string. The format and flags arguments are both optional.
@@ -1365,7 +1651,7 @@ interface DOpusDate extends Date {
 	/**
 	 * Returns a new Date object with the date converted from UTC (based on the local time zone).
 	 */
-	fromUTC(): Date;
+	fromUTC(): DOpusDate;
 
 	/**
 	 * Resets the date to the current local date/time.
@@ -1375,7 +1661,7 @@ interface DOpusDate extends Date {
 	/**
 	 * Sets the value of this Date object to the supplied date.
 	 */
-	set(newdate?: Date): void;
+	set(newdate?: Date | DOpusDate | string): boolean;
 
 	/**
 	 * Subtracts the specified value from the date. The parameters are the same as for the Add method.
@@ -1385,7 +1671,37 @@ interface DOpusDate extends Date {
 	/**
 	 * Returns a new Date object with the date converted to UTC (based on the local time zone).
 	 */
-	toUTC(): Date;
+	toUTC(): DOpusDate;
+
+	/**
+	 * Converts between timezones using names or UTC offsets in minutes.
+	 */
+	adjust(tzinput: string | number, tzoutput: string | number): boolean;
+
+	/**
+	 * Parses a date and time using a format or flags.
+	 */
+	parse(date: string, format?: string | number): boolean;
+
+	/**
+	 * Sets the time from milliseconds since the Unix epoch. The native method documents no return value; the inherited Date signature is retained for compatibility. Do not rely on its return value.
+	 */
+	setTime(epochtime: number): number;
+
+}
+
+/**
+ * Data passed to OnDeleteScript.
+ *
+ * @see {DOpusScript}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:deletescriptdata
+ */
+interface DOpusDeleteScriptData {
+
+	/**
+	 * Script filename.
+	 */
+	readonly file: string;
 
 }
 
@@ -1403,6 +1719,11 @@ interface DOpusDate extends Date {
  * * Configure the dialog first by setting the values of the various properties, and then call the Show function to display it. This method also lets you create and use script dialogs .
  *
  * The one-shot methods accept several parameters but are generally not as flexible as building up the dialog and then calling Show .
+ *
+ * @see {DOpusConstructor}
+ * @see {DOpusFunc}
+ * @see {DOpusControl}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:dialog
  */
 interface DOpusDialog {
 
@@ -1482,7 +1803,7 @@ interface DOpusDialog {
 	 *
 	 * You can provide either a Lister or a Tab object, or another Dialog. If you are showing this dialog in response to the OnAboutScript event, you can also pass the value of the AboutData.window property.
 	 */
-	disable_window: DOpusLister;
+	disable_window: DOpusLister | DOpusTab | DOpusDialog | number;
 
 	/**
 	 * Displays one of several standard icons in the top-left corner of the dialog, which can be used, for example, to indicate the severity of an error condition. The valid values for this property are warning, error, info and question.
@@ -1591,6 +1912,11 @@ interface DOpusDialog {
 	sort: boolean;
 
 	/**
+	 * Returns a string indicating the current state of the dialog. Possible values are "visible" (normal state, open and visible), "hidden" (dialog has been hidden), "min" (dialog is minimized), "max" (dialog is visible and maximized).
+	 */
+	readonly state: 'visible'|'hidden'|'min'|'max';
+
+	/**
 	 * Lets you create a script dialog. The template property can be set to the name of the script dialog to display (as defined in your script resources), or a string that contains raw XML defining the dialog.
 	 */
 	template: string;
@@ -1633,16 +1959,30 @@ interface DOpusDialog {
 	y: number;
 
 	/**
+	 * Lets a script dialog register one or more custom messages that can then be sent to it from other scripts.
+	 *
+	 * Messages are registered by name. If a message is already registered the method will fail unless you set the optional force parameter to true.
+	 *
+	 * Use DOpus.SendCustomMsg to send messages to dialogs. The dialog will receive a "custom" Msg in their message loop.
+	 */
+	addCustomMsg(name: string, force?: boolean): boolean;
+
+	/**
 	 * Creates a hotkey (or keyboard accelerator) for the specified key combination. When the user presses this key combination in your dialog, a hotkey event will be triggered.
 	 *
 	 * The name parameter is a name you assign that lets you identify the hotkey. The key parameter specified the actual key combination; this can optionally combine the qualifiers ctrl, shift and alt with a character or name of a special key. For example, ctrl+t or alt+shift+F7.
 	 */
-	addHotkey(name?: string, key?: string): void;
+	addHotkey(name?: string, key?: string, global?: boolean): boolean;
 
 	/**
 	 * If a dialog has auto-sizing controls that depend on the sizes of other controls, and you make changes to their sizes at runtime, you can call this method to force the dialog to recalculate all relative control sizes once you've made the required changes.
 	 */
 	autoSize(): void;
+
+	/**
+	 * Cancels monitoring of the system clipboard for changes previously established by a call to the **watchClipboard** method.
+	 */
+	cancelWatchClipboard(): void;
 
 	/**
 	 *  Cancels folder or file change monitoring previously established by a call to the WatchDir method. The id parameter is the ID you assigned to your watcher when it was created.
@@ -1659,6 +1999,15 @@ interface DOpusDialog {
 	create(): void;
 
 	/**
+	 * Takes an x,y pixel position relative to the dialog's client area and returns the same coordinates relative to the whole screen.
+	 *
+	 * The client area is the area inside the dialog's window frame, excluding the frame itself, with coordinates relative to the top left. The screen coordinates are relative to the top-left corner of the primary monitor. Coordinates can be negative if the mouse is to the left or top of the respective areas.
+	 *
+	 * While a rectangle is returned, only the left and top coordinates are meaningful. The width and height will always be zero.
+	 */
+	clientToScreen(x: number, y: number): DOpusRect;
+
+	/**
 	 * Returns a Control object corresponding to one of the controls on a script dialog. The control is identified by its name, as defined in the script dialog resource.
 	 *
 	 * The optional second and third parameters are only used when the control is in a tab control (that is, when it's in a dialog that's a child of another dialog). The dialog parameter specifies the name of its parent dialog. The tab parameter specifies the name of the tab control hosting the child dialog. You would only need to specify the name of the tab if you have multiple tab controls and the same dialog is hosted inside more than one of them (this would be quite a rare occurrence).
@@ -1668,9 +2017,25 @@ interface DOpusDialog {
 	control(name?: string, dialog?: string, tab?: string): DOpusControl;
 
 	/**
+	 *  Returns an enumerable collection of all Control objects in the dialog.
+	 *
+	 * The optional parameters are used to enumerate controls in a tab control (that is, the controls of a dialog that's a child of another dialog). The dialog parameter specifies the name of the parent dialog. The tab parameter specifies the name of the tab control hosting the child dialog. You would only need to specify the name of the tab if you have multiple tab controls and the same dialog is hosted inside more than one of them (this would be quite a rare occurrence).
+	 */
+	controls(dialog?: string, tab?: string): DOpusCollection<DOpusControl>;
+
+	/**
+	 * Creates a font object that can be given to dialog controls to make them use a non-standard font. The name parameter specifies the name of the font (e.g. "Arial") - you can also use "*" which means the default dialog font. The size parameter specifies the desired point size (use 0 to get the default dialog font size). The styles string can consist of one or more characters indicating the desired font style - "b" for bold, "i" for italic, "u" for underline.
+	 *
+	 * The return value can be used with the Control.SetFont method.
+	 *
+	 * Fonts you create are automatically destroyed when the dialog closes but if you want to delete them manually to free up resources, use the DestroyFont method.
+	 */
+	createFont(name: string, size?: number, styles?: string): number;
+
+	/**
 	 * Deletes a hotkey you previously created with the AddHotkey method.
 	 */
-	delHotkey(name?: string): void;
+	delHotkey(name?: string): boolean;
 
 	/**
 	 * Allows the user to drag and drop one or more files from your dialog (and drop them in another window or application).
@@ -1683,7 +2048,12 @@ interface DOpusDialog {
 	 *
 	 * The string this method returns indicates the result of the drag. For a left button drag, this will be "copy", "move", "link" or "drop". For a right-button drag it will always be "drop". If the drag is cancelled it will return "cancel".
 	 */
-	drag(actions?: string): string;
+	drag(items: DOpusItems | DOpusVector<DOpusItem | DOpusPath | string>, actions?: string): string;
+
+	/**
+	 * Destroys the specified font using the ID that was returned by the CreateFont method.
+	 */
+	destroyFont(id: number): void;
 
 	/**
 	 * Ends a script dialog running in detached mode. Normally dialogs end automatically when the user clicks the close button or another button that has its Close Dialog property set to True. This method lets you end a dialog under script control. The optional parameter specifies the result code that the Dialog.result property will return.
@@ -1701,6 +2071,18 @@ interface DOpusDialog {
 	 * A Path object is returned to indicate the folder chosen by the user. This object will have an additional result property that will be False if the user cancelled the dialog - the other normal Path properties will only be valid if result is True.
 	 */
 	folder(title?: string, defaultValue?: string, expand?: boolean, window?: DOpusLister | DOpusTab): DOpusPath;
+
+	/**
+	 * Flushes the dialog's message queue. Any unretrieved messages will be discarded. The return value tells you how many messages were in the queue.
+	 *
+	 * If no arguments are provided, all messages are flushed. Otherwise, you can control which messages are flushed with the two optional arguments. Use event to flush messages only for certain events, and control only for certain controls. Both strings accept standard wildcards.
+	 */
+	flushMsg(event?: string, control?: string): number;
+
+	/**
+	 * Returns the name of the control in the dialog that currently has the input focus (if any).
+	 */
+	getFocus(): string;
 
 	/**
 	 * Returns a Msg object representing the most recent input event in a script dialog (only used in detached mode).
@@ -1742,13 +2124,24 @@ interface DOpusDialog {
 	/**
 	 * Displays a "Browse to Open File" dialog that lets the user select one or more files. The optional parameters are:
 	 *
-	 * * **title** - specify title of the dialog
-	 * * **default** - specify the default file selected in the dialog (if a folder is specified this specifies the default location but no file will be selected)
-	 * * **window** - specify parent window for the dialog (a Lister or a Tab). If not specified, the Dialog object's window property will be used.
+     * * **title** - specify title of the dialog
+     * * **default** - specify the default file selected in the dialog (if a folder is specified this specifies the default location but no file will be selected)
+     * * **window** - specify parent window for the dialog (a Lister or a Tab). If not specified, the Dialog object's window property will be used. (Omit the window argument entirely if you don't want to use it; the type argument, if used, works whether third or fourth.)
+     * * **type** - A list of filetypes to populate the "Save as Type" dropdown in the save dialog. (See below.)
 	 *
-	 * A collection of Item objects is returned to indicate the files selected by the user. The returned object will have a result property that you should check first - the collection of items is only valid if result returns True. If it returns False it means the user cancelled the dialog.
+	 * The optional type parameter consists of one or more pairs of strings, separated by exclamation marks (!). The first string of each pair is the plain text string shown in the drop-down, and the second string of each pair is the actual file extension. You can also specify multiple extensions for the one type by separating them with semicolon. If you want the default "All files" item to be added to the list, add a # character at the start of the string. For example, `#Text Files!*.txt!Doc Files!*.doc`.
+	 *
+	 * An Items object is returned to indicate the files selected by the user. The returned object will have a result property that you should check first - the collection of items is only valid if result returns True. If it returns False it means the user cancelled the dialog.
+
 	 */
-	multi(title?: string, defaultValue?: string, window?: DOpusLister | DOpusTab): DOpusItem;
+	multi(title?: string, defaultValue?: string, windowOrType?: DOpusLister | DOpusTab | string, type?: string): DOpusItems & { readonly result: boolean };
+
+	/**
+	 * Creates a new HTTPRequest object attached to this dialog. This object provides a simple way to send an HTTP request to a server asynchronously, and retrieve the response.
+	 *
+	 * Events from HTTP requests will come through your dialog's message loop, so you must use a detached dialog in order to use this functionality.
+	 */
+	newHTTPReq(): DOpusHTTPRequest;
 
 	/**
 	 * Allows a script to add an icon to the system taskbar notification area.
@@ -1813,7 +2206,18 @@ interface DOpusDialog {
 	 */
 	runDlg(): number;
 
-
+	/**
+	 * Displays a "Browse to Save File" dialog that lets the user select a single file or enter a new filename to save. The optional parameters are:
+	 *
+     * * **title** - The dialog's title.
+     * * **default** - The default file selected in the dialog. (If a folder is given, it sets the dialog's starting location, but no file will be selected.)
+     * * **window** - The dialog's parent window (a Lister or a Tab). If not specified, the Dialog object's window property will be used. (Omit the window argument entirely if you don't want to use it; the type argument, if used, works whether third or fourth.)
+     * * **type** - A list of filetypes to populate the "Save as Type" dropdown in the save dialog. (See below.)
+	 *
+	 * The optional type parameter consists of one or more pairs of strings, separated by exclamation marks (!). The first string of each pair is the plain text string shown in the drop-down, and the second string of each pair is the actual file extension. You can also specify multiple extensions for the one type by separating them with semicolon. If you want the default "All files" item to be added to the list, add a # character at the start of the string. For example, `#Text Files!*.txt!Doc Files!*.doc`.
+	 * A Path object is returned to indicate the file chosen by the user. This object will have an additional result property that will be False if the user cancelled the dialog, and the other normal Path properties will only be valid if result is True.
+	 */
+	save(title?: string, defaultValue?: string, window?: DOpusLister | DOpusTab, type?: string): DOpusPath;
 
 	/**
 	 * Saves the position (and size) of the dialog to your Opus configuration. The position can then be restored later on by a call to LoadPosition.
@@ -1825,11 +2229,27 @@ interface DOpusDialog {
 	savePosition(id?: string): void;
 
 	/**
+	 * Takes an x,y pixel position relative to the whole screen and returns the same coordinates relative to the dialog's client area.
+	 *
+	 * The client area is the area inside the dialog's window frame, excluding the frame itself, with coordinates relative to the top left. The screen coordinates are relative to the top-left corner of the primary monitor. Coordinates can be negative if the mouse is to the left or top of the respective areas.
+	 *
+	 * While a rectangle is returned, only the left and top coordinates are meaningful. The width and height will always be zero.
+	 */
+	screenToClient(x: number, y: number): DOpusRect;
+
+	/**
+	 * Sets the input focus to the named control within this dialog. Equivalent to `Control("name").focus = true;`.
+	 */
+	setFocus(name: string): boolean;
+
+	/**
 	 * Creates a timer that will generate a periodic timer event for your script. The period must be specified in milliseconds (e.g. 1000 would equal one second).
 	 *
 	 * You can optionally specify a name for the timer - if you don't provide a name, one will be generated automatically (and the name of the new timer will be returned).
+	 *
+	 * The optional oneshot parameter can be set True to automatically and synchronously kill the timer the first time it fires. (The script should then call SetTimer again if it wants the timer to fire again.) The oneshot parameter should be set True if it is important that no extra timer events happen. If oneshot is False or omitted, it is possible for a timer to fire again even if you call KillTimer in response to it the first time, because the dialog timer events and KillTimer calls are asynchronous.
 	 */
-	setTimer(period?: number, name?: string): string;
+	setTimer(period?: number, name?: string, oneshot?: boolean): string;
 
 	/**
 	 * Displays the dialog that has been pre-configured using the various properties of this object. See the properties section above for a full description of these.
@@ -1839,20 +2259,6 @@ interface DOpusDialog {
 	 * If the detach property is True, the call will return immediately and the return value is meaningless. You should then either run a message loop for the “detached” dialog, or call RunDlg to run the standard loop.
 	 */
 	show(): number;
-
-	/**
-	 * Displays a "Browse to Save File" dialog that lets the user select a single file or enter a new filename to save. The optional parameters are:
-	 *
-	 * * **title** - specify title of the dialog
-	 * * **default** - specify the default file selected in the dialog (if a folder is specified this specifies the default location but no file will be selected)
-	 * * **type** - specify a list of filetypes to populate the "Save as Type" dropdown in the save dialog.
-	 * * **window** - specify parent window for the dialog (a Lister or a Tab). If not specified, the Dialog object's window property will be used.
-	 *
-	 * The optional type parameter consists of one or more pairs of strings, separated by exclamation marks (!). The first string of each pair is the plain text string shown in the drop-down, and the second string of each pair is the actual file extension. You can also specify multiple extensions for the one type by separating them with semicolon. If you want the default "All files" item to be added to the list, add a # character at the start of the string. For example, `#Text Files!*.txt!Doc Files!*.doc.`
-	 *
-	 * A Path object is returned to indicate the file chosen by the user. This object will have an additional result property that will be False if the user cancelled the dialog - the other normal Path properties will only be valid if result is True.
-	 */
-	save(title?: string, defaultValue?: string, window?: DOpusLister | DOpusTab, type?: string): DOpusPath;
 
 	/**
 	 * Used to change how custom dialogs are grouped with other Opus windows on the taskbar. Specify a group name to move the window into an alternative group, or omit the group argument to reset back to the default group. If one or more windows are moved into the same group, they will be grouped together, separate from other the default group.
@@ -1871,6 +2277,13 @@ interface DOpusDialog {
 	 * The id string is a string that Opus can use to identify your dialog or the script it comes from. The template name of the dialog will be automatically appended to this. For example, you might specify id as "kundal" - Opus would then internally save these variables for a dialog called "dialog1" as "kundal!dialog1". Make sure you pick a string that other script authors are unlikely to use as Opus has no other way of telling the saved variables apart.
 	 */
 	vars(id: string): DOpusVars;
+
+	/**
+	 * Establish monitoring of the system clipboard. Whenever the system clipboard contents change, the dialog's message loop receives a clipboard event.
+	 *
+	 * Use the **cancelWatchClipboard** method to cancel monitoring.
+	 */
+	watchClipboard(): boolean;
 
 	/**
 	 *  Establish monitoring of a folder or file for changes. Returns 0 for success or an error code on failure.
@@ -1929,6 +2342,43 @@ interface DOpusDialog {
 	 */
 	watchTab(Tab?: DOpusTab, events?: string, id?: string): boolean;
 
+	/**
+	 * Sends a command to the dialog window to change how it's displayed. Possible commands are:
+	 *
+	 * * **min** - minimize the window
+	 * * **max** - maximize the window
+	 * * **restore** - restore the window (from minimize/maximize)
+	 * * **show** - show the window if it's currently hidden
+	 * * **showna** - show the window but don't activate it
+	 * * **hide** - hide the window
+	 * * **front** - activate the window and bring it to the front
+	 */
+	windowCmd(command: string): void;
+	/**
+	 * Identifier used to prevent duplicate dialog instances.
+	 */
+	singleton: string;
+
+	/**
+	 * Message-only dialog setting.
+	 */
+	msgonly: boolean;
+
+	/**
+	 * Requests move notifications.
+	 */
+	want_move: boolean;
+
+	/**
+	 * Adds script configuration pages.
+	 */
+	addConfigPages(data: DOpusAddConfigPagesData): void;
+
+	/**
+	 * Creates a popup menu.
+	 */
+	createMenu(): DOpusMenu;
+
 }
 
 declare var Dialog: DOpusDialog;
@@ -1937,28 +2387,34 @@ declare var Dialog: DOpusDialog;
  * The DialogListColumn object represents a column in a Details mode list view control in a script dialog. Use the Control .columns property to obtain a DialogListColumns object, and then enumerate it to obtain individual DialogListColumn objects.
  * @see {DOpusControl}
  * @see {DOpusDialogListColumns}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:dialoglistcolumn
  */
 interface DOpusDialogListColumn {
 
 	/**
 	 * Returns or sets the column's name.
 	 */
-	readonly name: string;
+	name: string;
 
 	/**
 	 * Set this property to True if you want this column to automatically resize when the list view is resized horizontally. Only one column can be set to auto-resize at a time.
 	 */
-	readonly resize: boolean;
+	resize: boolean;
 
 	/**
 	 * Returns 1 if the list view is currently sorted forwards by this column, -1 if it's currently sorted backwards by this column, or 0 otherwise. Settings this property will re-sort the list.
 	 */
-	readonly sort: number;
+	sort: number;
 
 	/**
 	 * Returns or sets the column's width in pixels. Set it to -1 to automatically size the column to fit its content. You can automatically resize all columns at once using the DialogListColumns.AutoSize method.
 	 */
-	readonly width: number;
+	width: number;
+
+	/**
+	 * Column text alignment.
+	 */
+	align: 'left' | 'right' | 'center';
 
 }
 
@@ -1969,6 +2425,7 @@ interface DOpusDialogListColumn {
  * You can enumerate this object to query the current columns. Each column is represented by a DialogListColumn object.
  *
  * @see {DOpusControl}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:dialoglistcolumns
  */
 interface DOpusDialogListColumns {
 
@@ -2003,13 +2460,14 @@ interface DOpusDialogListColumns {
 /**
  * The DialogListGroup object represents a group in a list view control in a script dialog . It's returned by the Control .GetGroupById method.
  * @see {DOpusControl}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:dialoglistgroup
  */
 interface DOpusDialogListGroup {
 
 	/**
 	 * Returns or sets the expansion state of this group. The group must have been added as "collapsible" via the Control.AddGroup method.
 	 */
-	readonly expanded: boolean;
+	expanded: boolean;
 
 	/**
 	 * Returns the ID of this group.
@@ -2026,6 +2484,7 @@ interface DOpusDialogListGroup {
 /**
  * The DialogListItem object represents an item in a combo box or list box control in a script dialog . It's returned by the Control .GetItemAt and Control .GetItemByName methods.
  * @see {DOpusControl}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:dialoglistitem
  */
 interface DOpusDialogListItem {
 
@@ -2034,41 +2493,41 @@ interface DOpusDialogListItem {
 	 *
 	 * Currently only items in list view controls are supported for this property.
 	 */
-	readonly bg: string;
+	bg: string;
 
 	/**
 	 * For a list view control with checkboxes enabled, returns or sets the check state of the item.
 	 *
 	 * Check states are **0** (unchecked), **1** (checked), **2** (indeterminate), **3** (unchecked/disabled), **4** (checked/disabled), **5** (indeterminate/disabled).
 	 */
-	readonly checked: number;
+	checked: number;
 
 	/**
 	 * Returns or sets the optional data value associated with this item.
 	 */
-	readonly data: number;
+	data: number;
 
 	/**
 	 * For a list view control, returns or sets the disable state of this item. When a list view item is disabled it appears ghosted and can't be selected or right-clicked.
 	 */
-	readonly disabled: boolean;
+	disabled: boolean;
 
 	/**
 	 * Set or query the color used for the text (foreground) of this control. This is in the format #RRGGBB (hexadecimal) or RRR,GGG,BBB (decimal).
 	 *
 	 * Currently only items in list view controls are supported for this property.
 	 */
-	readonly fg: string;
+	fg: string;
 
 	/**
 	 * Returns or sets the list view group that this item is a member of.
 	 */
-	readonly group: number;
+	group: number;
 
 	/**
 	 * For a list view control, returns or sets the icon associated with this item. You can specify the path of a file or folder to use its icon, or a file extension (e.g. ".txt") to use a generic filetype icon. You can also set it to "dir", "file", "ftp" and "ftps" to use generic icons. You can also extract an icon from a DLL or EXE by providing the path of the file followed by a comma and then the icon index within the file.
 	 */
-	readonly icon: string;
+	icon: string | DOpusImage;
 
 	/**
 	 * Returns the 0-based index of this item within the control.
@@ -2080,50 +2539,104 @@ interface DOpusDialogListItem {
 	/**
 	 * Returns or sets the item's name.
 	 */
-	readonly name: string;
+	name: string;
 
 	/**
 	 * Returns or sets the item's selection state. Mostly useful with multiple-selection list box controls.
 	 */
-	readonly selected: boolean;
+	selected: boolean;
 
 	/**
 	 * Returns or sets the text style this item will be displayed in. You should provide a string containing one or more of the following flags: "b" (bold), "i" (italics), "u" (underline).
 	 *
 	 * Currently only items in list view controls are supported for this property.
 	 */
-	readonly style: string;
+	style: string;
 
 	/**
 	 * For a list view control in Details mode, returns a collection of strings that lets you query or change the text of the item's sub-items. There will be one string in the collection for each column in the list, excluding the first column.
 	 *
 	 * For example, assuming the list has three columns in total, the string for the first column would be set using the name property above. The strings for the second and third columns would be set with subitems(0) and subitems(1).
 	 */
-	readonly subitems: string;
+	readonly subitems: DOpusDialogListSubItems;
+
+}
+
+/**
+ * A subitem of a dialog list-view entry.
+ *
+ * @see {DOpusDialogListItem}
+ * @see {DOpusDialogListSubItems}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:dialoglistsubitem
+ */
+interface DOpusDialogListSubItem extends String {
+
+	/**
+	 * Subitem text (also its default value).
+	 */
+	text: string;
+
+	/**
+	 * Background colour.
+	 */
+	bg: string;
+
+	/**
+	 * Foreground colour.
+	 */
+	fg: string;
+
+	/**
+	 * Style flags: b, i and u.
+	 */
+	styles: string;
+
+}
+
+/**
+ * Indexed, enumerable subitems of a dialog list-view entry.
+ *
+ * @see {DOpusDialogListItem}
+ * @see {DOpusDialogListSubItem}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:dialoglistsubitems
+ */
+interface DOpusDialogListSubItems {
+
+	/**
+	 * Subitem by index.
+	 */
+	[index: number]: DOpusDialogListSubItem;
+
+	/**
+	 * COM default-property access by index.
+	 */
+	(index: number): DOpusDialogListSubItem;
 
 }
 
 /**
  * The DialogOption object is used with the options property of the Dialog object. A collection of five of these is provided, and any you initialize will be displayed to the user as physical checkbox controls.
  * @see {DOpusDialog}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:dialogoption
  */
 interface DOpusDialogOption {
 
 	/**
 	 * Set this to the desired label of the checkbox.
 	 */
-	readonly label: string;
+	label: string;
 
 	/**
 	 * Set this to the desired initial state of the checkbox. When the Dialog.Show method returns, you can read this property to find out the state the user chose.
 	 */
-	readonly state: boolean;
+	state: boolean;
 
 }
 
 /**
  * If a script add-in implements the OnDisplayModeChange event, the method receives a DisplayModeChangeData object when the display mode is changed in a tab.
  * @see {DOpusOnDisplayModeChange}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:displaymodechangedata
  */
 interface DOpusDisplayModeChangeData {
 
@@ -2151,6 +2664,7 @@ interface DOpusDisplayModeChangeData {
 /**
  * A collection of Dock objects is accessed from the Toolbar .docks property. It corresponds to a currently open floating toolbar.
  * @see {DOpusToolbar}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:dock
  *
  * @returns {number} This is a handle to the window of the floating toolbar. It is not particularly useful.
  */
@@ -2161,6 +2675,7 @@ interface DOpusDock extends Number {
 /**
  * The DocMeta object is retrieved from the Metadata .doc or Metadata .doc_text properties. It provides access to metadata relating to document files.
  * @see {DOpusMetadata}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:docmeta
  */
 interface DOpusDocMeta {
 
@@ -2241,6 +2756,13 @@ interface DOpusDocMeta {
 }
 
 
+/**
+ * The DOpus object provides access to Directory Opus from a script.
+ *
+ * @see {DOpusFactoryConstructor}
+ * @see {DOpusFSUtil}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:dopus
+ */
 interface DOpusConstructor {
 	/**
 	 * The Aliases object gives the script access to the defined folder aliases.
@@ -2349,13 +2871,15 @@ interface DOpusConstructor {
 	 *
 	 * If <type> is not specified the contents will be returned in their native format.
 	 */
-	getClip(type?: string): string | DOpusItem;
+	getClip(type: 'text'): string;
+	getClip(type: 'files'): DOpusItems;
+	getClip(type?: string): string | DOpusItems;
 
 
 	/**
 	 * Returns a string indicating the native format of the clipboard contents - **"text"**, **"files"** or an *empty string* in any other case.
 	 */
-	getClipFormat(): string;
+	getClipFormat(flags?: string): string;
 
 	/**
 	 * Returns a string indicating which qualifier keys are currently held down. If none are held down, the string will be "none". Otherwise, the string can contain any or all of the following, separated by commas: **"shift"**, **"ctrl"**, **"alt"**, **"lwin"**, **"rwin"**.
@@ -2394,7 +2918,7 @@ interface DOpusConstructor {
 	 *
 	 * The returned Image object can be given as the value of the Control.label property for a static control in a script dialog (when that control is in "image" mode). You can also assign as to the icon property of a Dialog object to specify a custom window icon for your script dialog.
 	 */
-	loadThumbnail(filename?: string, timeout?: number, width?: number, height?: number): DOpusImage | false;
+	loadThumbnail(filename?: string, timeout?: number, width?: number, height?: number, flags?: string): DOpusImage | false;
 
 	/**
 	 * Displays a system notification (or in Windows 7, a balloon tooltip). This requires the Opus taskbar icon to be added to the taskbar notification area so if it's turned off in Preferences, it will be added temporarily and then removed again.
@@ -2421,7 +2945,7 @@ interface DOpusConstructor {
 	/**
 	 * Places the specified text, or Item collection (or Vector of Item objects) on the system clipboard. If called with no arguments the clipboard will be cleared.
 	 */
-	setClip(text?: string | DOpusItem | DOpusVector<DOpusItem>): void;
+	setClip(text?: string | DOpusItem | DOpusItems | DOpusVector<DOpusItem | DOpusPath | string> | DOpusStringSet | DOpusUnorderedSet): void;
 
 	/**
 	 * Returns a Toolbars object which lets you enumerate all defined toolbars (whether they are currently open or not).
@@ -2435,6 +2959,76 @@ interface DOpusConstructor {
 	 */
 	typeOf(arg0: any): string;
 
+	/**
+	 * Current spacing scheme.
+	 */
+	readonly spacingscheme: string;
+
+	/**
+	 * Registers an image for use in markup.
+	 */
+	addMarkupImage(name: string, image: DOpusImage): void;
+
+	/**
+	 * Flushes configuration to disk.
+	 */
+	flushConfig(): void;
+
+	/**
+	 * Parses JSON into native Opus values.
+	 */
+	fromJson(json: string): unknown;
+
+	/**
+	 * Retrieves Listers according to the supplied flags.
+	 */
+	getListers(flags?: string): DOpusListers;
+
+	/**
+	 * Cancels a script timer.
+	 */
+	killTimer(id: number): boolean;
+
+	/**
+	 * Returns known music genres.
+	 */
+	musicGenres(): DOpusVector<string>;
+
+	/**
+	 * Displays a message dialog.
+	 */
+	request(message?: string, buttons?: string, title?: string, window?: DOpusLister | DOpusTab, icon?: 'w' | 'i' | 'q' | 'e'): number;
+
+	/**
+	 * Sends a custom message to script dialogs.
+	 */
+	sendCustomMsg(msg: string, data?: number | object): boolean;
+
+	/**
+	 * Sends a key sequence.
+	 */
+	sendKey(key: string): boolean;
+
+	/**
+	 * Schedules a timer.
+	 */
+	setScheduledTimer(id: number, expirydate: string | DOpusDate): boolean;
+
+	/**
+	 * Starts a periodic timer.
+	 */
+	setTimer(id: number, interval: number): boolean;
+
+	/**
+	 * Serializes an Opus value to JSON.
+	 */
+	toJson(value: unknown, indent?: number): string;
+
+	/**
+	 * Loads an image from a Blob with an optional format hint.
+	 */
+	loadImage(source: DOpusBlob, typehint?: string, width?: number, height?: number, alpha?: boolean): DOpusImage;
+
 }
 
 declare var DOpus: DOpusConstructor;
@@ -2445,6 +3039,7 @@ declare var DOpus: DOpusConstructor;
  * @see {DOpusLister}
  * @see {DOpusTab}
  * @see {DOpusConstructor}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:dopusfactory
  */
 interface DOpusFactoryConstructor {
 
@@ -2475,19 +3070,19 @@ interface DOpusFactoryConstructor {
 	/**
 	 * Creates a new Map object. If no arguments are provided, the Map will be empty. Otherwise, the Map will be pre-initialized with the supplied key/value pairs. For example: Map("firstname","fred","lastname","bloggs");. The individual keys and values can be different types.
 	 */
-	map(key?: any, value?: any, ...keyValueTuples: any): DOpusMap;
+	map(key?: any, value?: any, ...keyValueTuples: any[]): DOpusMap;
 
 	/**
 	 * Creates a new case-sensitive StringSet object. If no arguments are provided, the StringSet will be empty. Otherwise it will be pre-initialized with the supplied strings; for example: StringSet("dog","cat","pony");
 	 *
 	 * You can also pass an array of strings or Vector object to initialise the set.
 	 */
-	stringSet(): DOpusStringSet;
+	stringSet(...strings: string[]): DOpusStringSet;
 
 	/**
 	 * Creates a new case-insensitive StringSet object. If no arguments are provided, the StringSet will be empty. Otherwise it will be pre-initialized with the supplied strings.
 	 */
-	stringSetI(): DOpusStringSet;
+	stringSetI(...strings: string[]): DOpusStringSet;
 
 	/**
 	 * Creates a new StringTools object, that provides helper functions for string encoding and decoding.
@@ -2505,7 +3100,7 @@ interface DOpusFactoryConstructor {
 	 *
 	 * You can also pass an array or Vector to initialise the set.
 	 */
-	unorderedSet(): DOpusUnorderedSet;
+	unorderedSet(...elements: unknown[]): DOpusUnorderedSet;
 
 	/**
 	 * Creates a new Vector object. If no arguments are provided, the Vector will be empty.
@@ -2516,7 +3111,52 @@ interface DOpusFactoryConstructor {
 	 *
 	 * You can also pass another Vector or a JScript array as the argument to initialise the new Vector from an existing one.
 	 */
-	vector(elements?: number): DOpusVector<any>;
+	vector<T = any>(elements?: number): DOpusVector<T>;
+
+	/**
+	 * Creates a Blob from existing data.
+	 */
+	blob(source: DOpusBlob | number[]): DOpusBlob;
+
+	/**
+	 * Creates an Everything interface.
+	 */
+	everythingInterface(): DOpusEverythingInterface;
+
+	/**
+	 * Creates a textual filter.
+	 */
+	filter(text?: string): DOpusFilter;
+
+	/**
+	 * Creates an insertion-ordered map.
+	 */
+	orderedMap(key?: any, value?: any, ...keyValueTuples: any[]): DOpusOrderedMap;
+
+	/**
+	 * Creates a set from existing strings.
+	 */
+	stringSet(values: string[] | DOpusVector<string>): DOpusStringSet;
+
+	/**
+	 * Creates a case-insensitive set from existing strings.
+	 */
+	stringSetI(values: string[] | DOpusVector<string>): DOpusStringSet;
+
+	/**
+	 * Creates a vector from existing values.
+	 */
+	vector<T>(values: T[] | DOpusVector<T>): DOpusVector<T>;
+
+	/**
+	 * Creates a vector of Items.
+	 */
+	vector(values: DOpusItems): DOpusVector<DOpusItem>;
+
+	/**
+	 * Creates a vector from supplied values.
+	 */
+	vector<T>(...values: T[]): DOpusVector<T>;
 
 }
 
@@ -2526,6 +3166,7 @@ declare var DOpusFactory: DOpusFactoryConstructor;
 /**
  * If a script add-in implements the OnDoubleClick event, the method receives a DoubleClickData object when the user double-clicks a file or folder.
  * @see {DOpusOnDoubleClick}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:doubleclickdata
  */
 interface DOpusDoubleClickData {
 
@@ -2595,6 +3236,7 @@ interface DOpusDoubleClickData {
 /**
  * The DPI object is a helper object that provides a number of methods and properties relating to the system DPI setting. For example, you can use it to convert a pixel width into one scaled for the current system DPI. The DPI object is returned via the DOpus .DPI property.
  * @see {DOpusConstructor}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:dpi
  */
 interface DOpusDPI {
 
@@ -2624,6 +3266,7 @@ interface DOpusDPI {
  * The Drive object provides information about a drive (hard drive, CD ROM, etc) on your system. You can obtain a Vector of Drive objects, one for each drive on your system, from the FSUtil .Drives method.
  * @see {DOpusVector}
  * @see {DOpusFSUtil}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:drive
  *
  * @returns {string} Returns the root of the drive (e.g. C:\).
  */
@@ -2669,11 +3312,193 @@ interface DOpusDrive extends String {
 	 */
 	readonly type: string;
 
+	/**
+	 * Whether Opus identifies the drive as solid state.
+	 */
+	readonly ssd: boolean;
+
+}
+
+/**
+ * Access to the Everything search service.
+ *
+ * @see {DOpusFactoryConstructor}
+ * @see {DOpusEverythingResult}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:everythinginterface
+ */
+interface DOpusEverythingInterface {
+
+	/**
+	 * Whether Everything starts automatically.
+	 */
+	readonly autorun: boolean;
+
+	/**
+	 * Automatic startup command.
+	 */
+	readonly autoruncmd: string;
+
+	/**
+	 * COM property gives index status flags; its callable form tests a path. TypeScript represents this dual dispatch member as an intersection.
+	 */
+	readonly indexed: number & ((path: string) => boolean);
+
+	/**
+	 * Whether Everything is running.
+	 */
+	readonly isrunning: boolean;
+
+	/**
+	 * Indexed roots.
+	 */
+	readonly roots: DOpusStringSet;
+
+	/**
+	 * Everything version.
+	 */
+	readonly version: string;
+
+	/**
+	 * Executes a query. Request flags determine which fields are available; the default timeout is 1000 ms.
+	 */
+	query(query: string, search_flags?: number | string, request_flags?: number | string, sort_type?: number, max_results?: number, offset?: number, timeout?: number): DOpusVector<DOpusEverythingResult>;
+
+	/**
+	 * Reads the run count.
+	 */
+	runCountGet(file: string): number;
+
+	/**
+	 * Increments the run count.
+	 */
+	runCountInc(file: string): number;
+
+	/**
+	 * Sets the run count.
+	 */
+	runCountSet(file: string, count: number): boolean;
+
+	/**
+	 * Sends an Everything IPC command.
+	 */
+	sendCmd(command: number, data?: number): number;
+
+	/**
+	 * Starts Everything.
+	 */
+	start(timeout?: number): boolean;
+
+	/**
+	 * Stops Everything.
+	 */
+	stop(): boolean;
+
+}
+
+/**
+ * A query result. Available fields depend on the request flags.
+ *
+ * @see {DOpusEverythingInterface}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:everythingresult
+ */
+interface DOpusEverythingResult {
+
+	/**
+	 * Access time.
+	 */
+	readonly access?: Date;
+
+	/**
+	 * UTC access time.
+	 */
+	readonly access_utc?: Date;
+
+	/**
+	 * Creation time.
+	 */
+	readonly create?: Date;
+
+	/**
+	 * UTC creation time.
+	 */
+	readonly create_utc?: Date;
+
+	/**
+	 * Most recent change time.
+	 */
+	readonly daterecentlychanged?: Date;
+
+	/**
+	 * UTC most recent change time.
+	 */
+	readonly daterecentlychanged_utc?: Date;
+
+	/**
+	 * Last run time.
+	 */
+	readonly daterun?: Date;
+
+	/**
+	 * UTC last run time.
+	 */
+	readonly daterun_utc?: Date;
+
+	/**
+	 * Source file-list filename.
+	 */
+	readonly filelist_filename?: string;
+
+	/**
+	 * Full result path.
+	 */
+	readonly fullpath?: DOpusPath;
+
+	/**
+	 * Full path with match highlighting.
+	 */
+	readonly highlighted_fullpath?: string;
+
+	/**
+	 * Name with match highlighting.
+	 */
+	readonly highlighted_name?: string;
+
+	/**
+	 * Parent path with match highlighting.
+	 */
+	readonly highlighted_path?: string;
+
+	/**
+	 * Result name.
+	 */
+	readonly name?: string;
+
+	/**
+	 * Parent path.
+	 */
+	readonly path?: DOpusPath;
+
+	/**
+	 * Run count.
+	 */
+	readonly runcount?: number;
+
+	/**
+	 * File size.
+	 */
+	readonly size?: DOpusFileSize;
+
+	/**
+	 * Retrieves an Item; full path must have been requested.
+	 */
+	getItem(): DOpusItem;
+
 }
 
 /**
  * The ExeMeta object is retrieved from the Metadata .exe or Metadata .exe_text properties. It provides access to metadata relating to executable (program) files.
  * @see {DOpusMetadata}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:exemeta
  */
 interface DOpusExeMeta {
 
@@ -2716,6 +3541,7 @@ interface DOpusExeMeta {
 /**
  * A Favorite object represents a favorite folder . It is retrieved by enumerating or indexing the Favorites object.
  * @see {DOpusFavorites}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:favorite
  *
  * @returns {string} Returns the name of the favorite folder or sub-folder.
  */
@@ -2753,6 +3579,7 @@ interface DOpusFavorite extends String {
 /**
  * The Favorites object holds a collection of all the defined favorite folders . It is retrieved from the DOpus .favorites property.
  * @see {DOpusConstructor}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:favorites
  *
  * @returns {DOpusFavorite} You can enumerate the Favorites object to retrieve individual Favorite objects.
  */
@@ -2808,6 +3635,21 @@ interface DOpusFavorites extends DOpusFavorite {
 }
 
 /**
+ * Data passed to OnFAYTClose.
+ *
+ * @see {DOpusTab}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:faytclosedata
+ */
+interface DOpusFAYTCloseData {
+
+	/**
+	 * Tab whose FAYT field closed.
+	 */
+	readonly tab: DOpusTab;
+
+}
+
+/**
  * The File object lets you read and write binary data from and to a file on disk (or in a Zip file, FTP site, etc). While the Microsoft Scripting.FileSystemObject object lets you read and write files already, it only supports text, not binary data. You can also use the File object to modify a file's attributes and timestamps.
  *
  * You can obtain a File object using the FSUtil .OpenFile and Item .Open methods. You can open a file in one of three modes:
@@ -2817,6 +3659,7 @@ interface DOpusFavorites extends DOpusFavorite {
  * * modify mode - you can modify the file's attributes and timestamps, but you cannot read or write data.
  * @see {DOpusFSUtil}
  * @see {DOpusItem}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:file
  *
  * @returns {string} Returns the full pathname of the file.
  */
@@ -2934,6 +3777,7 @@ interface DOpusFile extends String {
  * @see {DOpusFormat}
  * @see {DOpusItem}
  * @see {DOpusFile}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:fileattr
  *
  * @returns {string} Returns a string representing the attributes that are set (similar to the format displayed in the Attr column in the file display).
  */
@@ -2942,112 +3786,112 @@ interface DOpusFileAttr extends String {
 	/**
 	 * A file or directory that has changes which need archiving. The A bit is usually set on new or modifies files, and may then be cleared by backup software after it has added the changes to a backup.
 	 */
-	readonly a: boolean;
+	a: boolean;
 
 	/**
 	 * A file or directory that has changes which need archiving. The A bit is usually set on new or modifies files, and may then be cleared by backup software after it has added the changes to a backup.
 	 */
-	readonly archive: boolean;
+	archive: boolean;
 
 	/**
 	 * A file or directory that is compressed. For a file, all of the data in the file is compressed. For a directory, compression is the default for newly created files and subdirectories.
 	 */
-	readonly c: boolean;
+	c: boolean;
 
 	/**
 	 * A file or directory that is compressed. For a file, all of the data in the file is compressed. For a directory, compression is the default for newly created files and subdirectories.
 	 */
-	readonly compressed: boolean;
+	compressed: boolean;
 
 	/**
 	 * A file or directory that is encrypted. For a file, all data streams in the file are encrypted. For a directory, encryption is the default for newly created files and subdirectories.
 	 */
-	readonly e: boolean;
+	e: boolean;
 
 	/**
 	 * A file or directory that is encrypted. For a file, all data streams in the file are encrypted. For a directory, encryption is the default for newly created files and subdirectories.
 	 */
-	readonly encrypted: boolean;
+	encrypted: boolean;
 
 	/**
 	 * The file or directory is hidden. It is not included in an ordinary directory listing.
 	 */
-	readonly h: boolean;
+	h: boolean;
 
 	/**
 	 * The file or directory is hidden. It is not included in an ordinary directory listing.
 	 */
-	readonly hidden: boolean;
+	hidden: boolean;
 
 	/**
 	 * The file or directory is not to be indexed by the content indexing service.
 	 */
-	readonly i: boolean;
+	i: boolean;
 
 	/**
 	 * The file or directory is not to be indexed by the content indexing service.
 	 */
-	readonly nonindexed: boolean;
+	nonindexed: boolean;
 
 	/**
 	 * The data of a file is not available immediately. This attribute indicates that the file data is physically moved to offline storage. This attribute is used by Remote Storage, which is the hierarchical storage management software. Applications should not arbitrarily change this attribute.
 	 */
-	readonly o: boolean;
+	o: boolean;
 
 	/**
 	 * The data of a file is not available immediately. This attribute indicates that the file data is physically moved to offline storage. This attribute is used by Remote Storage, which is the hierarchical storage management software. Applications should not arbitrarily change this attribute.
 	 */
-	readonly offline: boolean;
+	offline: boolean;
 
 	/**
 	 * The data of the file is to be kept available at all times; it should not be offloaded to offline storage.
 	 */
-	readonly p: boolean;
+	p: boolean;
 
 	/**
 	 * The data of the file is to be kept available at all times; it should not be offloaded to offline storage.
 	 */
-	readonly pinned: boolean;
+	pinned: boolean;
 
 	/**
 	 * A file that is read-only. Applications can read the file, but cannot write to it or delete it. This attribute is not honored on directories.
 	 */
-	readonly r: boolean;
+	r: boolean;
 
 	/**
 	 * A file that is read-only. Applications can read the file, but cannot write to it or delete it. This attribute is not honored on directories.
 	 */
-	readonly readonly: boolean;
+	readonly: boolean;
 
 	/**
 	 * A file or directory that the operating system uses a part of, or uses exclusively.
 	 */
-	readonly s: boolean;
+	s: boolean;
 
 	/**
 	 * A file or directory that the operating system uses a part of, or uses exclusively.
 	 */
-	readonly system: boolean;
+	system: boolean;
 
 	/**
 	 * Assigns a new set of attributes to this object. You can pass another FileAttr object, or a string (e.g. "hsr").
 	 */
-	assign(): void;
+	assign(attributes: string | DOpusFileAttr): void;
 
 	/**
 	 * Given a single character representing an attribute (e.g. "a") this method returns the name of the attribute in the user's current language (e.g. "Archive").
 	 */
-	attrName(): string;
+	attrName(attribute: string): string;
 
 	/**
 	 * Clears (turns off) the specified attributes in this object. You can pass another FileAttr object, or a string representing the attributes to turn off.
 	 */
-	clear(): void;
+	clear(attributes: string | DOpusFileAttr): void;
 
 	/**
 	 * Sets (turns on) the specified attributes in this object. You can pass another FileAttr object, or a string representing the attributes to turn on.
 	 */
-	set(): void;
+	set(attributes: string | DOpusFileAttr): void;
 
 	/**
 	 * Returns a string representing the attributes that are set (similar to the format displayed in the Attr column in the file display).
@@ -3060,6 +3904,7 @@ interface DOpusFileAttr extends String {
  * The FileGroup object exposes information about a file group (when the file display is set to group by a particular column). The Tab .filegroups property returns a collection representing the current file groups in that tab, and the Item .filegroup property returns the current file group of a particular item.
  * @see {DOpusTab}
  * @see {DOpusItem}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:filegroup
  *
  * @returns {string} Returns the name of the group.
  */
@@ -3083,7 +3928,7 @@ interface DOpusFileGroup extends String {
 	/**
 	 * Returns a collection of Item objects that represents all the files and folders in this group.
 	 */
-	readonly members: DOpusItem;
+	readonly members: DOpusItems;
 
 	/**
 	 * Returns a string indicating the collation type of the group.
@@ -3095,6 +3940,7 @@ interface DOpusFileGroup extends String {
 /**
  * If a script add-in implements the OnFileOperationComplete event, the method receives a FileOperationCompleteData object whenever a supported file operation begins. If you return True to indicate that you want to be notified about the operation, you'll receive another call when the operation is complete.
  * @see {DOpusOnFileOperationComplete}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:fileoperationcompletedata
  */
 interface DOpusFileOperationCompleteData {
 
@@ -3152,6 +3998,7 @@ interface DOpusFileOperationCompleteData {
  * You can create a new FileSize object using the FSUtil.NewFileSize method. A FileSize object normally represents an unsigned 64 bit integer but if you specify the "s" flag on creation, it will store a signed integer instead.
  *
  * @see {DOpusItem}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:filesize
  *
  * @returns {string} Returns the number of bytes represented by this FileSize object as a string.
  */
@@ -3200,7 +4047,7 @@ interface DOpusFileSize extends String {
 	/**
 	 * Adds the supplied value to the value of this FileSize object. You can pass a string, int or currency type, or another FileSize object.
 	 */
-	add(): void;
+	add(value: string | number | DOpusFileSize): void;
 
 	/**
 	 * Clones this FileSize object and returns a new one set to the same value.
@@ -3210,22 +4057,22 @@ interface DOpusFileSize extends String {
 	/**
 	 * Compares the supplied value with the value of this FileSize object. The return value will be **0** (equal), **1** (greater) or **-1** (less).
 	 */
-	compare(): number;
+	compare(value: string | number | DOpusFileSize): number;
 
 	/**
 	 * Divides the value of this FileSize object with the supplied value. You can pass a string, int or currency type, or another FileSize object.
 	 */
-	div(): void;
+	div(value: string | number | DOpusFileSize): void;
 
 	/**
 	 * Multiplies the value of this FileSize object with the supplied value. You can pass a string, int or currency type, or another FileSize object.
 	 */
-	mult(): void;
+	mult(value: string | number | DOpusFileSize): void;
 
 	/**
 	 * Sets the FileSize to the supplied value. You can pass a string, int or currency type, or another FileSize object. You can also pass a Blob consisting of exactly 1, 2, 4 or 8 bytes, in which case the data contained in the Blob will be used to form the number. You can use a hexadecimal string by pre-pending `$` or `0x`.
 	 */
-	set(): void;
+	set(value: string | number | DOpusFileSize | DOpusBlob): void;
 
 	/**
 	 * Subtracts the supplied value from the value of this FileSize object. You can pass a string, int or currency type, or another FileSize object. Note that the FileSize object is unsigned and so the value cannot go below zero.
@@ -3235,9 +4082,14 @@ interface DOpusFileSize extends String {
 	sub(): string;
 
 	/**
+	 * Native subtraction. The inherited zero-argument String.sub signature is retained only for default-value compatibility.
+	 */
+	sub(value: string | number | DOpusFileSize): void;
+
+	/**
 	 * Returns a Blob containing the bytes that make up the current value. By default 8 bytes will be copied to the Blob (the full 64 bit number) but you can pass an alternative number of bytes (1, 2 or 4) as a parameter to truncate the value.
 	 */
-	toBlob(): DOpusBlob;
+	toBlob(bytes?: 1 | 2 | 4 | 8): DOpusBlob;
 
 }
 
@@ -3248,6 +4100,7 @@ interface DOpusFileSize extends String {
  *
  * @see {DOpusItem}
  * @see {DOpusFiletypeGroups}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:filetypegroup
  *
  * @returns {string} Returns the internal name of this group.
  *
@@ -3296,6 +4149,7 @@ type DOpusFiletypeGroupWithoutMatchExt = new() => { [P in Exclude<keyof DOpusFil
  * You can obtain an object representing all the configured file type groups from the DOpus.filetypegroups property. The Item .groupsobject property returns a FiletypeGroups object restricted to just the groups the Item is a member of.
  *
  * @see {DOpusFiletypeGroup}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:filetypegroups
  *
  * @returns {DOpusFiletypeGroup} Lets you enumerate the file type groups represented by this object.
  */
@@ -3329,8 +4183,85 @@ interface DOpusFiletypeGroups extends DOpusFiletypeGroupWithoutMatchExt {
 }
 
 /**
+ * A textual file filter.
+ *
+ * @see {DOpusFactoryConstructor}
+ * @see {DOpusFilterParseError}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:filter
+ */
+interface DOpusFilter {
+
+	/**
+	 * Details of the last parse error.
+	 */
+	readonly lasterror: DOpusFilterParseError;
+
+	/**
+	 * Whether the filter is valid.
+	 */
+	readonly valid: boolean;
+
+	/**
+	 * Appends a clause.
+	 */
+	add(clause: string | DOpusFilter, conjunction?: 'and' | 'or'): boolean;
+
+	/**
+	 * Clears the filter.
+	 */
+	clear(): void;
+
+	/**
+	 * Returns the clauses.
+	 */
+	list(): DOpusVector<string>;
+
+	/**
+	 * Loads a named filter.
+	 */
+	load(filter: string): boolean;
+
+	/**
+	 * Replaces the filter.
+	 */
+	set(clause: string | DOpusFilter): boolean;
+
+}
+
+/**
+ * Details of an invalid textual filter.
+ *
+ * @see {DOpusFilter}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:filterparseerror
+ */
+interface DOpusFilterParseError {
+
+	/**
+	 * Length of the error token.
+	 */
+	readonly length: number;
+
+	/**
+	 * Position of the error token.
+	 */
+	readonly position: number;
+
+	/**
+	 * Parse error message.
+	 */
+	readonly message: string;
+
+	/**
+	 * Offending token.
+	 */
+	readonly token: string;
+
+}
+
+/**
  * If a script add-in implements the OnFlatViewChange event, the method receives a FlatViewChangeData object when the Flat View mode is changed in a tab.
  * @see {DOpusOnFlatViewChange}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:flatviewchangedata
  */
 interface DOpusFlatViewChangeData {
 
@@ -3358,6 +4289,7 @@ interface DOpusFlatViewChangeData {
 /**
  * The FolderEnum object is returned from the FSUtil .ReadDir method. It lets you enumerate (optionally, recursively) the contents of a folder.
  * @see {DOpusFSUtil}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:folderenum
  */
 interface DOpusFolderEnum {
 
@@ -3383,13 +4315,34 @@ interface DOpusFolderEnum {
 	 *
 	 * You can also create your own Vector and pass it as the second argument to stop Opus creating a new Vector each time.
 	 */
-	next(count?: number, vector?: DOpusVector<any>): DOpusItem;
+	next(): DOpusItem;
+
+	/**
+	 * Reads a batch of entries, optionally reusing a vector.
+	 */
+	next(count: number, vector?: DOpusVector<DOpusItem>): DOpusVector<DOpusItem>;
+
+	/**
+	 * Excludes entries with the specified attributes.
+	 */
+	attrexclude: string;
+
+	/**
+	 * Includes entries with the specified attributes.
+	 */
+	attrinclude: string;
+
+	/**
+	 * Wildcard pattern used to filter enumeration results.
+	 */
+	wildcard: string;
 
 }
 
 /**
  * The FontMeta object is retrieved from the Metadata .font property. It provides access to metadata relating to font files. The fields in this object correspond to those in the Windows SDK LOGFONT structure; further information about their meaning can be found on the MSDN website .
  * @see {DOpusMetadata}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:fontmeta
  */
 interface DOpusFontMeta {
 
@@ -3468,6 +4421,7 @@ interface DOpusFontMeta {
 /**
  * The Format object represents the current display format of a tab. It is obtained from the Tab .format property.
  * @see {DOpusTab}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:format
  */
 interface DOpusFormat {
 
@@ -3650,14 +4604,46 @@ interface DOpusFormat {
 
 
 declare enum DOpusFSUtilHashAlgorithms {
-    "md5", "sha1", "sha256", "sha512", "crc32", "crc32_php", "crc32_php_rev", "blake"
+    "md5", "sha1", "sha256", "sha512", "crc32", "crc32_php", "crc32_php_rev", "blake3"
+}
+
+/**
+ * This object represents the results of a command run via the FSUtil.Run method when told to wait for the command to finish. It allows you to capture the console output of an external command.
+ *
+ * @see {DOpusFSUtil}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:runresults
+ */
+interface DOpusRunResults {
+	/**
+	 * Returns the exit code of the process.
+	 */
+	readonly exitcode: number;
+
+	/**
+	 * Returns any data the command wrote to stdout.
+	 */
+	readonly stdout: string;
+
+	/**
+	 * Returns any data the command wrote to stderr.
+	 */
+	readonly stderr: string;
 }
 
 /**
  * The FSUtil object provides several utility methods for dealing with the file system. It is obtained using the DOpus.FSUtil method.
 
+ *
+ * @see {DOpusConstructor}
+ * @see {DOpusFolderEnum}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:fsutil
  */
 interface DOpusFSUtil {
+	/**
+	 * Cancels folder or file change monitoring previously established by a call to the WatchChanges method.
+	 * The id parameter is the ID you assigned to your watcher when it was created.
+	 */
+	cancelWatchChanges(id: string): void;
 
 	/**
 	 * Compares the two provided path strings for equality - returns True if the two paths are equal, or False if otherwise.
@@ -3686,7 +4672,7 @@ interface DOpusFSUtil {
 	/**
 	 * Returns True if the specified file, folder or device exists, or False otherwise.
 	 */
-	exists(path?: string): boolean;
+	exists(path?: string | DOpusPath, flags?: string): boolean;
 
 	/**
 	 * Returns a StringSet containing the names of any alternate data streams (ADS) found for the specified file or folder.
@@ -3697,6 +4683,21 @@ interface DOpusFSUtil {
 	 * Returns the localized text description for a system error code.
 	 */
 	getErrorMsg(error?: number): string;
+
+	/**
+	 * Returns the pair of the specified folder, if one exists
+	 * The optional flags are compared against the configured options for the pair;
+	 * they let you control in which conditions the pair is returned, and how to handle it if the paired folder doesn't exist.
+	 * * **d** - Default dual-display folder
+	 * * **v** - Default Navigation Lock target
+	 * * **n** - Turn on Navigation Lock automatically
+	 * * **y** - Default Synchronize target
+	 * * **l** - Always display primary folder at the left/top
+	 * * **u** - Use path even if it doesn't exist
+	 * * **i** - Ignore the pair
+	 * * **g** - Go up to first existing parent
+	 */
+	getFolderPair(path: string, flags?: string): DOpusPairedFolder;
 
 	/**
 	 * Creates an Item object for the specified file path.
@@ -3717,14 +4718,30 @@ interface DOpusFSUtil {
 	 *
 	 * Note that if a shell property is returned by the system as a SAFEARRAY type, it will be converted automatically to a Vector object.
 	 */
-	getShellProperty(path?: string, property?: string, properties?: DOpusMap, type?: string): any;
+	getShellProperty(path?: string, property?: string | DOpusMap, type?: string): any;
 
 	/**
 	 * Returns a Vector of ShellProperty objects which represents all the possible shell properties available on the system. You can optionally provide a wildcard pattern as the first argument - if you do, only properties whose names match the supplied pattern will be returned.
 	 *
 	 * The optional second argument lets you restrict the list of properties further. If the value of type is "R" then only properties whose raw name match the pattern will be returned. If the value is "D" then only properties whose display names match the pattern will be returned. If type is omitted then both raw and display names will be compared.
 	 */
-	getShellPropertyList(pattern?: string, type?: string): DOpusShellProperty;
+	getShellPropertyList(pattern?: string, type?: string): DOpusVector<DOpusShellProperty>;
+
+	/**
+	 *  For files signed with an Authenticode certificate (usually .exe and .dll files), returns a Signature object describing the signature used to sign the file with.
+	 *
+	 * By default the signature won't be verified - the method will simply extract and return information about it.
+	 * The optional verify parameter lets you verify the integrity of the file as well.
+	 * Set this value to True to do a simple hash check (verifies the file has not been modified, but doesn't check the signature),
+	 * or use the following flags to validate the signature as well as checking the file.
+	 * * **n** - No revocation check
+	 * * **c** - (Lowercase c.) Check final certificate in the chain for revocation
+	 * * **C** - (Uppercase C.) Check the entire chain for revocation
+	 * * **R** - Check the entire chain excluding the root certificate
+	 * * **h** - Hash-only check
+	 * * **l** - Treat certificates as expired once their timestamp has elapsed
+	 */
+	getSignature(path: string, verify_or_flags?: boolean|string): DOpusSignature;
 
 	/**
 	 * Creates a temporary folder (with a unique name) and returns the path to it in a Path object. Temporary folders created with this method have a limited lifetime after which Opus will automatically delete them (it will also clean them up when it's shutdown and restarted). The default lifetime is 20 minutes; you can change this using the optional parameter.
@@ -3755,7 +4772,7 @@ interface DOpusFSUtil {
 	 *
 	 * An optional suffix can also be provided; the default is ".tmp" if not provided.
 	*/
-	getTempFilePath(prefix?: string, suffix?: string): DOpusPath;
+	getTempFilePath(suffix?: string, prefix?: string): DOpusPath;
 
 	/**
 	 * Returns a string indicating the type of the specified file path. The string will be either file, dir or invalid if the path doesn't exist. The optional flags argument is used to control the behavior with archives - normally an archive will be reported as dir, but if you specify "a" for the flags parameter it will be reported as file.
@@ -3774,19 +4791,19 @@ interface DOpusFSUtil {
 	 * DOpus.FSUtil.Hash("C:\Windows\Notepad.exe","md5")
 	 * ```
 	 */
-	hash(pathOrBlob?: string | DOpusBlob, type?: keyof typeof DOpusFSUtilHashAlgorithms): string | DOpusVector<any>;
+	hash(pathOrBlob?: string | DOpusBlob, type?: keyof typeof DOpusFSUtilHashAlgorithms): string;
 
 	/**
 	 * Creates a new FileAttr object, which represents file attributes. You can initialize the new object by passing either a string representing the attributes to turn on (e.g. "hsr") or another FileAttr object. If you don't pass a value the new object will default to all attributes turned off.
 	 */
-	newFileAttr(): DOpusFileAttr;
+	newFileAttr(attributes?: string | DOpusFileAttr): DOpusFileAttr;
 
 	/**
 	 * Creates a new FileSize object, which makes it easier to handle 64 bit file sizes. You can initialize this with a number of data types (int, string, decimal, currency, another FileSize object, or a Blob containing exactly 1, 2, 4 or 8 bytes). You can use a hexadecimal string by pre-pending $ or 0x.
 	 *
 	 * If the optional "s" flag is specified, the FileSize object will use a signed 64 bit value rather than unsigned.
 	 */
-	newFileSize(s?: string, size?: number): DOpusFileSize;
+	newFileSize(size?: number | string | DOpusFileSize | DOpusBlob): DOpusFileSize;
 
 	/**
 	 * Creates a new Path object initialised to the provided path string.
@@ -3822,39 +4839,97 @@ interface DOpusFSUtil {
 	 * A File object is always returned, even if the file could not be opened. Check File.error on the returned object immediately after creating it to see if opening the file succeeded. Even if the file was not be opened, some of the object's methods may still work. For example, if a file doesn't exist then you can't open it or set its attributes, but permissions on an existing file may allow you to set its attributes while blocking you from modifying it or vice versa.
 	 *
 	 */
-	openFile(pathOrBlob?: string | DOpusBlob, mode?: string, window?: object, elevation?: string): DOpusFile;
+	openFile(pathOrBlob?: string | DOpusPath | DOpusBlob, mode?: string, window?: DOpusLister | DOpusTab | 'NoElevate' | 'ElevateNoAsk'): DOpusFile;
+
+	/**
+	 * Returns a string indicating the underlying "namespace" type of the specified file path. Possible values are:
+	 * * **shell** - The path refers to the Windows shell - e.g. a virtual folder like This PC
+	 * * **filesys** - The path is a real filesystem path - e.g. C:\Windows
+	 * * **ftp** - The path is an FTP path
+	 * * **zip** - The path is a zip file
+	 * * **mtp** - The path is an MTP path (i.e. a portable device like a phone or a tablet)
+	 * * **lib** - The path is a library
+	 * * **coll** - The path is a collection
+	 * * **plugin** - The path is a plugin-provided namespace, most probably an archive (but not Zip)
+	 *
+	 * This method is different to GetType which tells you whether something is a file or a directory.
+	 */
+	pathType(path: string): string;
 
 	/**
 	 * Returns a FolderEnum object that lets you enumerate the contents of the specified folder. The optional flags string consists of one or more flag characters:
 	 *
-	 * * **r** - **r**ecurse. Recursively enumerate the folder (i.e. to enumerate the contents of all its sub-folders, and their sub-folders, and so on).
-	 * * **l** - skip **l**inks. Prevents the traversal of links and junctions when recursively enumerating folders.
-	 * * **s** - use **s**hell. Lets you use ReadDir to enumerate shell (non-filesystem) folders; for example, the Quick Access folder on Windows 10 could be enumerated by passing "/quickaccess" for the path and "s" for the flags.
+	 * * **r** - Recursively enumerate the folder, listing the contents of the folder, its sub-folders, their sub-folders, and so on.
+	 * * **l** - Skip links. Prevents the traversal of symbolic links and junctions when recursively enumerating folders.
+	 * * **s** - Shell enumeration. Ask's the Windows Shell to enumerate non-filesystem folders. For example, the *Quick Access* folder on Windows 10 could be enumerated with **ReadDir("/quickaccess","s");** it would not work without the "**s**" because Quick Access is not a real filesystem directory.
+	 * * **p** - Suppress password dialogs from encrypted archives.
 	 *
 	 * If you don't need any flags, skip the second argument entirely. You may see older scripts pass True and False as the second argument, to turn recursion on and off; that is deprecated but remains supported for compatibility.
 	 */
-	readDir(path?: string, flags?: string): DOpusFolderEnum;
+	readDir(path?: string | DOpusPath, flags?: string | boolean): DOpusFolderEnum;
 
 	/**
-	 * Resolves the specified library or file collection path to its underlying file system path. This method can also be used to resolve a folder alias, as well as application paths in the form {apppath|appname}.
+	 *  Resolves the specified path string to its real filesystem path, with support for converting:
 	 *
-	 * The optional flags are:
+     * * Folder Aliases to the real paths they point to.
+     * * Library and File Collection items to their real filesystem paths.
+     * * Application paths in the {apppath|appname} form.
+     * * Environment variables.
+     * * Optionally, junctions and symbolic links can be resolved to their targets.
 	 *
-	 * * **j** - resolve junctions and links to their target folder
+	 * It is safe to pass a path which does not need resolving; the path will be returned unmodified, so you can call this on things without checking if it is needed first.
+	 *
+	 * Scripts which pass the current directory to external software should generally call Resolve on the path first, otherwise they risk passing aliases like /desktop to things which won't understand them.
+	 *
+	 * The optional flags string can include the following letter (not case-sensitive):
+	 *
+	 * * **c** - Return canonical paths. This will expand short filenames to their true long filename representation.
+	 * * **j** - Resolve junctions and symbolic links to their target folder.
+	 *
+	 * Note that Path objects also have a similar Resolve method which modifies them in-place.
 	 */
 	resolve(path?: string, flags?: string): DOpusPath;
 
 	/**
-	 * Returns True if this path refers to the same drive or partition as the supplied path. The optional flags are:
+	 *  Allows you to run external programs and optionally capture their output.
 	 *
-	 * * **c** - treat CD burning staging area as the CD itself
-	 * * **m** - consider mount points
-	 * * **r** - real paths only
-	 * * **u** - compare user for FTP drives
-	 * * **z** - consider zip folders
-	 * * **Z** - consider zip folders (target)
+	 * **cmdline** is the full command line, including any required arguments. Any paths containing spaces must be quoted.
+	 *
+	 * **show** is the show state of (usually) the first window opened by the program. Use 0 to hide it, 1 to show it normally, 2 for minimize, 3 for maximize.
+	 *
+	 * The possible values for the optional flags argument are:
+	 *
+	 * * **r** - Redirect output. The program's stdout will be redirected and returned to your script.
+	 * * **w** - Wait for completion. The Run method won't return until the program exits.
+	 *
+	 * Note that the **r** flag implies **w** (you can't capture output without waiting for the program to finish).
+	 *
+	 * The optional **input** argument is any text to send to the command's stdin when it runs.
+	 *
+	 * The optional **curdir** argument lets you specify the current directory for the launched process.
+	 *
+	 * If not told to wait for results, this method returns **true** or **false**.
+	 * If waiting for results, returns **false** on failure, or a **DOpusRunResults** object on success.
 	 */
-	sameDrive(path?: string, flags?: string): boolean;
+	run(cmdline: string, show?: number, flags?: string, input?: string, curdir?: string): boolean|DOpusRunResults;
+
+	/**
+	 *  Returns True if the two specified paths both refer to the same drive or partition.
+	 *
+	 * The optional flags string can contain zero or more of the following letters (case sensitive):
+	 *
+	 *
+	 * * **c** - Consider the CD burning staging area the same as the CD (or other writable optical media) itself.
+	 * * **m** - Handle NTFS mount points. (Slower but more accurate if either path may be below a mount point which really points to a different drive.)
+	 * * **r** - Real paths only. (Skip extra processing that is only useful for things like FTP sites and MTP devices.)
+	 * * **s** - Test if paths point to the same drive via drive letters created by the Windows subst command.
+	 * * **u** - Compare FTP users. (By default, FTP paths are considered the "same drive" if they point to the same FTP site. The u flag adds the requirement that both paths have the same user name.)
+	 * * **z** - If path1 is inside a Zip file or other archive, only consider path2 on the "same drive" if it is the archive itself or is inside the same archive.
+	 * * **Z** - If path1 is inside a Zip file or other archive, only consider path2 on the "same drive" if it is inside the same archive.
+	 *
+	 * When neither **z** nor **Z** are specified, archives are essentially treated like normal directories and will be considered on the "same drive" as any path pointing to the same drive the archive is on, including other archive paths on that drive.
+	 */
+	sameDrive(path1: string, path2: string, flags?: string): boolean;
 
 	/**
 	 * Establish monitoring of a folder or file for changes. Returns 0 for success or an error code on failure.
@@ -3880,6 +4955,36 @@ interface DOpusFSUtil {
 	 * Cancels folder or file change monitoring previously established by a call to the WatchChanges method. The id parameter is the ID you assigned to your watcher when it was created.
 	 */
 	cancelWatchChanges(id: string): void;
+	/**
+	 * Supports algorithm lists as well as individual algorithms.
+	 */
+	hash(pathOrBlob: string | DOpusBlob, type: string): string | DOpusVector<string>;
+
+	/**
+	 * Asynchronous hash request associated with a dialog.
+	 */
+	hash(pathOrBlob: string | DOpusBlob, type: string, dialog: DOpusDialog): number;
+
+	/**
+	 * Creates a signed size.
+	 */
+	newFileSize(s: 's', size: number | string | DOpusFileSize | DOpusBlob): DOpusFileSize;
+
+	/**
+	 * Executes a process, with optional output encoding.
+	 */
+	run(cmdline: string, show?: number, flags?: string, input?: string, curdir?: string, encode?: string | 0): boolean | DOpusRunResults;
+
+	/**
+	 * Starts a process associated with an asynchronous dialog.
+	 */
+	run(cmdline: string, show: number | undefined, flags: string | undefined, input: string | undefined, curdir: string | undefined, encode: string | 0 | undefined, dialog: DOpusDialog): number;
+
+	/**
+	 * Executes a process using named options.
+	 */
+	run(options: DOpusMap): boolean | DOpusRunResults | number;
+
 }
 
 /**
@@ -3887,6 +4992,7 @@ interface DOpusFSUtil {
  * @see {DOpusOnClick}
  * @see {DOpusClickData}
  * @see {DOpusScriptCommandData}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:func
  */
 interface DOpusFunc {
 
@@ -3946,11 +5052,27 @@ interface DOpusFunc {
 	 */
 	dlg(): DOpusDialog;
 
+	/**
+	 * Mouse button used to invoke the command, or an empty string.
+	 */
+	readonly click_button: string;
+
+	/**
+	 * Position of the pointer when the button was clicked.
+	 */
+	readonly click_pt: DOpusPoint;
+
+	/**
+	 * Unfiltered qualifier keys, including those used to invoke the command.
+	 */
+	readonly qualifiers_raw: string;
+
 }
 
 /**
  * If a script add-in implements the OnGetCopyQueueName event, the method receives a GetCopyQueueNameData object whenever a copy operation begins that uses automatically-managed copy queues (i.e. the Automatically manage file copy queues option on the File Operations / Copy Options page in Preferences is turned on).
  * @see {DOpusOnGetCopyQueueName}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:getcopyqueuenamedata
  */
 interface DOpusGetCopyQueueNameData {
 
@@ -3999,6 +5121,7 @@ interface DOpusGetCopyQueueNameData {
 /**
  * If a rename script implements the OnGetCustomFields event, the method receives a GetCustomFieldData object whenever the Rename dialog runs the script.
  * @see {DOpusOnGetCustomFields}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:getcustomfielddata
  */
 interface DOpusGetCustomFieldData {
 
@@ -4056,6 +5179,7 @@ interface DOpusGetHelpContentData {
 /**
  * If a rename script is implemented using the OnGetNewName method, it receives a GetNewNameData object for each item being renamed.
  * @see {DOpusOnGetNewName}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:getnewnamedata
  */
 interface DOpusGetNewNameData {
 
@@ -4109,6 +5233,7 @@ interface DOpusGetNewNameData {
 /**
  * The GlobalFilters object provides information about the global file and folder filter settings (configured on the Folders / Global Filters page in Preferences). It is obtained from the DOpus .filters property.
  * @see {DOpusConstructor}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:globalfilters
  */
 interface DOpusGlobalFilters {
 
@@ -4137,12 +5262,29 @@ interface DOpusGlobalFilters {
 	 */
 	readonly hideSystem: boolean;
 
+	/**
+	 * Permanent filter settings.
+	 */
+	readonly permanent: DOpusPermanentFilters;
+
+}
+
+/**
+ * Enumerable highlighted columns belonging to an Item.
+ *
+ * @see {DOpusItem}
+ * @see {DOpusColumnValue}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:highlightedcolumns
+ */
+interface DOpusHighlightedColumns extends DOpusCollection<DOpusColumnValue> {
+
 }
 
 /**
  * The Image object represents an image file or icon to be displayed in a script dialog . You can load an image or icon using the DOpus .LoadImage or Script .LoadImage methods. It can be displayed using a static control, or assigned as the dialog's icon.
  * @see {DOpusConstructor}
  * @see {DOpusScript}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:image
  */
 interface DOpusImage {
 
@@ -4166,6 +5308,7 @@ interface DOpusImage {
 /**
  * The ImageMeta object is retrieved from the Metadata .image or Metadata .image_text properties. It provides access to metadata relating to picture files.
  * @see {DOpusMetadata}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:imagemeta
  */
 interface DOpusImageMeta {
 
@@ -4375,10 +5518,56 @@ interface DOpusImageMeta {
 }
 
 /**
+ * Metadata for an included script file.
+ *
+ * @see {DOpusScriptInitData}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:includefileinitdata
+ */
+interface DOpusIncludeFileInitData {
+
+	/**
+	 * Copyright notice.
+	 */
+	copyright: string;
+
+	/**
+	 * Description.
+	 */
+	desc: string;
+
+	/**
+	 * Minimum supported Opus version.
+	 */
+	min_version: string;
+
+	/**
+	 * Display name.
+	 */
+	name: string;
+
+	/**
+	 * Associated URL.
+	 */
+	url: string;
+
+	/**
+	 * Include file version.
+	 */
+	version: string;
+
+	/**
+	 * Whether the include file is shared outside its package.
+	 */
+	shared: boolean;
+
+}
+
+/**
  * The Item object represents a file or folder displayed in a tab. You can obtain a collection of Item objects from the various methods of the Tab object. A collection of Item objects is also used with the Command object to specify the files or folders a command should operate on. Using the FSUtil .ReadDir method to enumerate the contents of a folder also returns an Item object. You can create an Item from a file path using the FSUtil .GetItem method.
  * @see {DOpusTab}
  * @see {DOpusCommand}
  * @see {DOpusFSUtil}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:item
  *
  * @returns {string} Returns the full pathname of the item (i.e. path plus filename).
  */
@@ -4627,7 +5816,7 @@ interface DOpusItem extends String {
 	 *
 	 * A File object is always returned, even if the file could not be opened. Check File.error on the returned object immediately after creating it to see if opening the file succeeded. Even if the file was not be opened, some of the object's methods may still work. For example, if a file doesn't exist then you can't open it or set its attributes, but permissions on an existing file may allow you to set its attributes while blocking you from modifying it or vice versa.
 	 */
-	open(mode?: string, window?: object): DOpusFile;
+	open(mode?: string, window?: DOpusLister | DOpusTab | 'NoElevate' | 'ElevateNoAsk'): DOpusFile;
 
 	/**
 	 * Returns the value of the specified shell property for the item. The property argument can be the property's PKEY or its name.
@@ -4643,12 +5832,69 @@ interface DOpusItem extends String {
 	 */
 	update(): void;
 
+	/**
+	 * Whether the item is expanded.
+	 */
+	readonly expanded: boolean;
+
+	/**
+	 * Highlighted column values.
+	 */
+	readonly highlighted: DOpusHighlightedColumns;
+
+	/**
+	 * Whether the item is nested.
+	 */
+	readonly nested: boolean;
+
+	/**
+	 * Stored query definition, where applicable.
+	 */
+	readonly query?: DOpusStoredQuery;
+
+	/**
+	 * Retrieves the item infotip.
+	 */
+	infoTip(): string;
+
+	/**
+	 * Tests an item against a filter.
+	 */
+	matchFilter(filter: DOpusFilter | string): boolean;
+
+}
+
+/**
+ * A native enumerable collection of Item objects.
+ *
+ * @see {DOpusItem}
+ * @see {DOpusTab}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:items
+ */
+interface DOpusItems extends DOpusCollection<DOpusItem> {
+
+	/**
+	 * Selection result when returned by Dialog.multi().
+	 */
+	readonly result?: boolean;
+
+	/**
+	 * Removes items nested under other items in the collection.
+	 */
+	removeNested(): number;
+
+	/**
+	 * Refreshes the item data.
+	 */
+	update(): void;
+
 }
 
 /**
  * The Lister object represents an open Lister window. A collection of currently open Lister objects is available from the DOpus .listers property, and if a command results in a new Lister being opened, the Results object.
  * @see {DOpusConstructor}
  * @see {DOpusResults}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:lister
  */
 interface DOpusLister {
 
@@ -4844,6 +6090,7 @@ type DOpusListerWithoutLastActive = new() => { [P in Exclude<keyof DOpusLister, 
  * **Note:** If you are looking for a window to use as the parent for a Dialog , you are probably looking in the wrong place. Scripts should not assume that DOpus.listers(0) or DOpus.listers.lastActive are the lister which launched them. Most scripting events provide you an object which can either create a pre-configured Dialog for you or which includes a SourceTab property or similar which can do the same. In almost all situations you should use those instead.
  *
  * @see {DOpusConstructor}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:listers
  *
  * @returns {DOpusLister} Lets you enumerate the currently open Listers.
  *
@@ -4868,6 +6115,7 @@ interface DOpusListers extends DOpusListerWithoutLastActive {
 /**
  * If a script add-in implements the OnListerResize event, the method receives a ListerResizeData object whenever a Lister window is resized.
  * @see {DOpusOnListerResize}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:listerresizedata
  */
 interface DOpusListerResizeData {
 
@@ -4898,6 +6146,7 @@ interface DOpusListerResizeData {
 /**
  * If a script add-in implements the OnListerUIChange event, the method receives a ListerUIChangeData object when various user interface elements are opened or closed in a Lister.
  * @see {DOpusOnListerUIChange}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:listeruichangedata
  */
 interface DOpusListerUIChangeData {
 
@@ -4971,6 +6220,7 @@ interface DOpusListerUIChangeData {
  * ```
  *
  * @see {DOpusVector}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:map
  */
 interface DOpusMap {
 
@@ -5032,12 +6282,165 @@ interface DOpusMap {
 }
 
 /**
+ * The OrderedMap object is an associative container and is identical to the Map object except for the ordering of items within the map.
+ *
+ * Whereas the regular Map object sorts items alphabetically by key, the OrderedMap preserves the order that items are added.
+ *
+ * You can create a new OrderedMap using the DOpusFactory.OrderedMap method. All Opus script methods documented as accepting a Map object can also accept an OrderedMap.
+ *
+ * See the documentation of the Map object for more information.
+ *
+ * @see {DOpusMap}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:orderedmap
+ */
+interface DOpusOrderedMap extends DOpusMap {
+}
+
+/**
+ * A dynamically constructed popup menu.
+ *
+ * @see {DOpusDialog}
+ * @see {DOpusMenuItem}
+ * @see {DOpusMenuMultiSelResults}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:menu
+ */
+interface DOpusMenu {
+
+	/**
+	 * Adds a menu entry.
+	 */
+	addItem(label?: string, id?: number, position?: number, type?: 'item' | 'toggle' | 'separator' | 'submenu', submenu?: DOpusMenu): DOpusMenuItem;
+
+	/**
+	 * Groups entries for mutually exclusive selection.
+	 */
+	addRadioGroup(...ids: number[]): void;
+
+	/**
+	 * Adds a separator.
+	 */
+	addSeparator(position?: number): DOpusMenuItem;
+
+	/**
+	 * Adds a submenu entry.
+	 */
+	addSubMenu(label?: string, id?: number, position?: number, submenu?: DOpusMenu): DOpusMenuItem;
+
+	/**
+	 * Adds a toggle entry.
+	 */
+	addToggle(label?: string, id?: number, position?: number): DOpusMenuItem;
+
+	/**
+	 * Finds an entry by ID, label or position.
+	 */
+	findItem(idOrLabel: number | string, by_position?: boolean): DOpusMenuItem;
+
+	/**
+	 * Removes an entry.
+	 */
+	removeItem(idOrLabel: number | string, by_position?: boolean): boolean;
+
+	/**
+	 * Shows the menu relative to a control.
+	 */
+	show(dialog: DOpusDialog, control: string, flags?: string): number | DOpusMenuMultiSelResults;
+
+	/**
+	 * Shows the menu at dialog-relative coordinates.
+	 */
+	show(dialog: DOpusDialog, x: number, y: number, flags?: string): number | DOpusMenuMultiSelResults;
+
+	/**
+	 * Shows the menu at screen coordinates; m flag returns multi-selection results.
+	 */
+	show(x: number, y: number, flags?: string): number | DOpusMenuMultiSelResults;
+
+}
+
+/**
+ * An entry in a dynamically constructed menu.
+ *
+ * @see {DOpusMenu}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:menuitem
+ */
+interface DOpusMenuItem {
+
+	/**
+	 * Bold text.
+	 */
+	bold: boolean;
+
+	/**
+	 * Checked state.
+	 */
+	checked: boolean;
+
+	/**
+	 * Disabled state.
+	 */
+	disabled: boolean;
+
+	/**
+	 * Radio-style selection.
+	 */
+	radio: boolean;
+
+	/**
+	 * User-defined numeric data.
+	 */
+	data: number;
+
+	/**
+	 * Entry identifier.
+	 */
+	id: number;
+
+	/**
+	 * Display text.
+	 */
+	label: string;
+
+	/**
+	 * Entry type.
+	 */
+	type: 'item' | 'toggle' | 'separator' | 'submenu';
+
+	/**
+	 * Associated submenu.
+	 */
+	submenu: DOpusMenu;
+
+}
+
+/**
+ * Result of displaying a menu with multi-selection enabled.
+ *
+ * @see {DOpusMenu}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:menumultiselresults
+ */
+interface DOpusMenuMultiSelResults {
+
+	/**
+	 * IDs of changed entries.
+	 */
+	readonly changed: DOpusVector<number>;
+
+	/**
+	 * Selected ID.
+	 */
+	readonly id: number;
+
+}
+
+/**
  * The Metadata object provides metadata information about a file or folder (metadata are things like the track number of a music file, the dimensions of an image, the author of a document, etc). You can obtain a Metadata object from the Item .metadata property if you have an Item object, and if not you can obtain it using the path of the item using the FSUtil .GetMetadata method.
  *
  * The Metadata object provides different sub-objects as properties that group the available metadata into a number of categories, broadly corresponding to the categories listed on the Keywords for Columns page. You can determine the primary, or main type of metadata available using the default value of the Metadata object.
  *
  * @see {DOpusItem}
  * @see {DOpusFSUtil}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:metadata
  *
  * @returns {string} Returns a string indicating the primary type of metadata available in this object. The string will be one of the following: none, video, audio, image, font, exe, doc, other.
  *
@@ -5112,11 +6515,17 @@ interface DOpusMetadata extends String {
 	 */
 	readonly video_text: DOpusVideoMeta;
 
+	/**
+	 * Folder-specific metadata.
+	 */
+	readonly special: DOpusSpecialMeta;
+
 }
 
 /**
  * The Msg object represents a script dialog input event message. It’s returned by the Dialog .GetMsg method which you call when running the message loop for a detached dialog .
  * @see {DOpusDialog}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:msg
  *
  * @returns {boolean} Returns True if the message is valid, or False if the dialog has been closed (which means you should exit your message loop).
  */
@@ -5256,6 +6665,7 @@ interface DOpusMsg extends Boolean {
 /**
  * If a script add-in implements the OnOpenLister event, the method receives an OpenListerData object when invoked when a new Lister opens.
  * @see {DOpusOnOpenLister}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:openlisterdata
  */
 interface DOpusOpenListerData {
 
@@ -5283,6 +6693,7 @@ interface DOpusOpenListerData {
 /**
  * If a script add-in implements the OnOpenTab event, the method receives an OpenTabData object when invoked when a new tab is opened.
  * @see {DOpusOnOpenTab}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:opentabdata
  */
 interface DOpusOpenTabData {
 
@@ -5305,6 +6716,7 @@ interface DOpusOpenTabData {
 /**
  * The OtherMeta object is retrieved from the Metadata .other property. It provides access to miscellaneous information about the file or folder.
  * @see {DOpusMetadata}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:othermeta
  */
 interface DOpusOtherMeta {
 
@@ -5366,10 +6778,70 @@ interface DOpusOtherMeta {
 }
 
 /**
+ * Result of FSUtil.GetFolderPair. Only valid is available when no pair exists.
+ * @see {DOpusFSUtil}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:pairedfolder
+ */
+type DOpusPairedFolder = { readonly valid: false } | {
+
+	/**
+	 * A paired folder was found.
+	 */
+	readonly valid: true;
+
+	/**
+	 * Default dual-display setting.
+	 */
+	readonly dual: boolean;
+
+	/**
+	 * Default dual-display Navigation Lock setting.
+	 */
+	readonly dualnavlock: boolean;
+
+	/**
+	 * Policy for a missing paired directory.
+	 */
+	readonly ifnonexistent: 'gotoparent' | 'ignorepair' | 'useanyway';
+
+	/**
+	 * Automatic Navigation Lock setting.
+	 */
+	readonly navlock: boolean;
+
+	/**
+	 * Parent levels used when resolving a missing pair.
+	 */
+	readonly parent_level: number;
+
+	/**
+	 * Path of the paired folder.
+	 */
+	readonly path: DOpusPath;
+
+	/**
+	 * Preferred side for the primary folder.
+	 */
+	readonly primaryonleft: boolean;
+
+	/**
+	 * Synchronized navigation setting.
+	 */
+	readonly sync: boolean;
+
+	/**
+	 * Whether the pair includes subfolders.
+	 */
+	readonly subfolders: boolean;
+
+};
+
+/**
  * The Path object represents a file or folder path. Many objects have properties that return a Path - for example, Tab .path returns the current folder in a tab as a Path object. You can create a new Path object from a string (or another Path ) using the DOpus . FSUtil .NewPath method.
  * @see {DOpusTab}
  * @see {DOpusConstructor}
  * @see {DOpusFSUtil}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:path
  *
  * @returns {typeof string} Returns the full path as a string.
  */
@@ -5490,6 +6962,91 @@ interface DOpusPath extends String {
 }
 
 /**
+ * Data supplied to the corresponding script timer callback.
+ *
+ * @see {DOpusConstructor}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:periodictimerdata
+ */
+interface DOpusPeriodicTimerData {
+
+	/**
+	 * Timer identifier (the event documentation specifies a string).
+	 */
+	readonly id: string;
+
+}
+
+/**
+ * Permanent file display filters.
+ *
+ * @see {DOpusGlobalFilters}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:permanentfilters
+ */
+interface DOpusPermanentFilters {
+
+	/**
+	 * Whether permanent filters are enabled.
+	 */
+	readonly enable: boolean;
+
+	/**
+	 * File filter.
+	 */
+	readonly file: string;
+
+	/**
+	 * Folder filter.
+	 */
+	readonly folder: string;
+
+}
+
+/**
+ * A two-dimensional point.
+ *
+ * @see {DOpusFunc}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:point
+ */
+interface DOpusPoint {
+
+	/**
+	 * Horizontal coordinate.
+	 */
+	readonly x: number;
+
+	/**
+	 * Vertical coordinate.
+	 */
+	readonly y: number;
+
+	/**
+	 * String representation of the point.
+	 */
+	toString(): string;
+
+}
+
+/**
+ * Data passed to OnPowerEvent.
+ *
+ * @see {DOpusScript}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:powereventdata
+ */
+interface DOpusPowerEventData {
+
+	/**
+	 * Event-specific data.
+	 */
+	readonly data: string;
+
+	/**
+	 * Power event category.
+	 */
+	readonly type: 'battery' | 'display' | 'resume' | 'saver' | 'source' | 'suspend';
+
+}
+
+/**
  * The Progress object lets you display and control a standard Directory Opus progress indicator dialog. This object can be obtained from the Command .progress property.
  *
  * The basic steps for using a Progress object are:
@@ -5503,6 +7060,7 @@ interface DOpusPath extends String {
  * 7. Call the Hide method and destroy the object when your operation is finished.
  *
  * @see {DOpusCommand}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:progress
  */
 interface DOpusProgress {
 
@@ -5694,6 +7252,7 @@ interface DOpusProgress {
 /**
  * The QuickFilter object provides access to information about the quick filter state in a tab. It’s returned by the Tab .quickfilter property.
  * @see {DOpusTab}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:quickfilter
  *
  * @returns {string} Returns the current filter string, if any.
  */
@@ -5767,7 +7326,38 @@ interface DOpusQuickFilter extends String {
 	/**
 	 * Returns True if Show Everything mode is on, which overrides (almost) all filtering.
 	 */
-	readonly showeEerything: boolean;
+	readonly showEverything: boolean;
+
+	/**
+	 * Whether any-word matching is enabled.
+	 */
+	readonly anyword: boolean;
+
+	/**
+	 * Whether evaluator mode is enabled.
+	 */
+	readonly eval: boolean;
+
+	/**
+	 * Whether folders are filtered in Flat View.
+	 */
+	readonly flatview: boolean;
+
+}
+
+/**
+ * Data passed to OnQuickFilterChange.
+ *
+ * @see {DOpusTab}
+ * @see {DOpusQuickFilter}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:quickfilterchangedata
+ */
+interface DOpusQuickFilterChangeData {
+
+	/**
+	 * Affected tab.
+	 */
+	readonly tab: DOpusTab;
 
 }
 
@@ -5775,6 +7365,9 @@ interface DOpusQuickFilter extends String {
  * The Rect object represents a rectangle (or, in some cases, something relating to a rectangle's four sides).
  *
  * The descriptions below give the properties' typical meanings. Where a method returns a Rect with different meanings, it will be noted in the documentation for that method.
+ *
+ * @see {DOpusDialog}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:rect
  */
 interface DOpusRect {
 
@@ -5824,10 +7417,55 @@ interface DOpusRect {
 }
 
 /**
+ *  The FileChange object provides information about a file changed by a command. If you set the Command.logchanges property to true, a collection of any file changes can be obtained from the Command.results property once the command is complete.
+ *
+ * @see {DOpusCommand}
+ * @see {DOpusResults}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:filechange
+ */
+interface DOpusFileChange {
+	/**
+	 * Returns a string indicating the type of file change:
+	 *
+	 * * **create** - A file was created.
+	 * * **createunknown** - A file or directory was created.
+	 * * **change** - A file was modified.
+	 * * **changewrite** - A file was written to.
+	 * * **delfile** - A file was deleted.
+	 * * **deldir** - A directory was deleted.
+	 * * **delunknown** - A file or directory was deleted.
+	 * * **makedir** - A directory was created.
+	 * * **rename** - A file or folder was renamed.
+	 */
+	readonly action: string;
+	/**
+	 * The name of the file or folder that changed.
+	 */
+	readonly file: string;
+	/**
+	 * The secondary name, if any.
+	 */
+	readonly file2: string;
+	/**
+	 * The path the change occurred in.
+	 */
+	readonly path: DOpusPath;
+	/**
+	 *  The secondary path, if any.
+	 */
+	readonly path2 : DOpusPath ;
+}
+
+/**
  * The Results object provides information about the outcome of a function run by the Command object. It is obtained from the Command.results property.
  * @see {DOpusCommand}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:results
  */
 interface DOpusResults {
+	/**
+	 * This property returns a collection of FileChange objects representing any file changes made by the command. You must set the logchanges property in the Command object if you want file changes logged.
+	 */
+	 readonly changes: DOpusCollection<DOpusFileChange>;
 
 	/**
 	 * Indicates whether or not the command ran successfully. Zero indicates the command could not be run or was aborted; any other number indicates the command was run for at least some files. (Note that this is not the "exit code" for external commands. For external commands it only indicates whether or not Opus launched the command. If you need the exit code of an external command, use the WScript.Shell Run or Exec methods to run the command.)
@@ -5837,23 +7475,39 @@ interface DOpusResults {
 	/**
 	 * This property returns a collection of Tab objects representing any new tabs created by the command.
 	 */
-	readonly newTabs: DOpusTab;
+	readonly newTabs: DOpusCollection<DOpusTab>;
 
 	/**
 	 * This property returns a collection of Lister objects representing any new Listers created by the command.
 	 */
-	readonly newListers: DOpusLister;
+	readonly newListers: DOpusCollection<DOpusLister>;
 
 	/**
 	 * This property returns a collection of Viewer objects representing any new image viewers created by the command. (This is only for standalone viewers, not the viewer pane.)
 	 */
-	readonly newViewers: DOpusViewer;
+	readonly newViewers: DOpusCollection<DOpusViewer>;
+
+}
+
+/**
+ * Data supplied to the corresponding script timer callback.
+ *
+ * @see {DOpusConstructor}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:scheduledtimerdata
+ */
+interface DOpusScheduledTimerData {
+
+	/**
+	 * Timer identifier (the event documentation specifies a string).
+	 */
+	readonly id: string;
 
 }
 
 /**
  * The Script object is one of the two global script objects provided by Opus. This object is provided to script addins when their various event handlers are invoked (other than for the OnInit event). It provides information relating to the script itself.
  * @see {DOpusOnInit}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:script
  */
 interface DOpusScript extends DOpusVars {
 
@@ -5927,6 +7581,16 @@ interface DOpusScript extends DOpusVars {
 	 */
 	updateFAYTFlags(name?: string, flags?: number): void;
 
+	/**
+	 * Requests an update to dynamic buttons.
+	 */
+	updateButtons(full: boolean): void;
+
+	/**
+	 * Updates script configuration.
+	 */
+	updateConfig(): void;
+
 }
 
 declare var Script: DOpusScript;
@@ -5935,6 +7599,7 @@ declare var Script: DOpusScript;
  * In a script's OnInit method it can call the ScriptInitData .AddColumn method to add custom columns to Opus. These columns can be displayed in file displays and infotips, and can be searched on using the Advanced Find function. Each call to AddColumn returns a ScriptColumn object that the script needs to initialize.
  * @see {DOpusOnInit}
  * @see {DOpusScriptInitData}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:scriptcolumn
  */
 interface DOpusScriptColumn {
 
@@ -6113,6 +7778,7 @@ interface DOpusScriptColumn {
 /**
  * The ScriptColumnData object is passed to the script-defined entry points for any custom columns added by a script add-in . The method name for these events is defined by the script itself, but generically it's referred to as OnScriptColumn . Note that the fields group , sort , type and value are settable and are the way your method returns values for your column.
  * @see {DOpusOnScriptColumn}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:scriptcolumndata
  */
 interface DOpusScriptColumnData {
 
@@ -6227,6 +7893,7 @@ interface DOpusScriptColumnData {
  * In a script's OnInit method it can call the ScriptInitData .AddCommand method to add commands to the Opus internal command set. Each call to AddCommand returns a ScriptCommand object that the script needs to initialize.
  * @see {DOpusOnInit}
  * @see {DOpusScriptInitData}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:scriptcommand
  */
 interface DOpusScriptCommand {
 
@@ -6274,11 +7941,37 @@ interface DOpusScriptCommand {
 	 */
 	template?: string;
 
+	/**
+	 * Arguments for a button context callback.
+	 */
+	context_args?: string;
+
+	/**
+	 * Arguments for a dynamic button callback.
+	 */
+	dynamic_args?: string;
+
+	/**
+	 * Command flags.
+	 */
+	flags?: string;
+
+	/**
+	 * Suppresses the standard progress display.
+	 */
+	noprogress?: boolean;
+
+	/**
+	 * Allows the command in embedded contexts.
+	 */
+	supportembedded?: boolean;
+
 }
 
 /**
  * The ScriptCommandData object is passed to the script-defined entry points for any internal commands added by a script add-in . The method name for these events is defined by the script itself, but generically it's referred to as OnScriptCommand .
  * @see {DOpusOnScriptCommand}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:scriptcommanddata
  */
 interface DOpusScriptCommandData {
 
@@ -6296,6 +7989,9 @@ interface DOpusScriptCommandData {
 
 /**
  * A simple object that bundles two colors together (text and background).
+ *
+ * @see {DOpusScriptFAYTCommand}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:scriptcolorpair
  */
 interface DOpusScriptColorPair {
 	/**
@@ -6316,8 +8012,9 @@ interface DOpusScriptColorPair {
 
 /**
  * When a script calls the ScriptInitData.AddCommand method to add commands to the Opus internal command set, the ScriptCommand object it retrieves provides a ScriptFAYTCommand object in the fayt property. You can initialise this object to create a command that extends the FAYT field.
- * @see {ScriptInitData}
- * @see {ScriptCommand}
+ * @see {DOpusScriptInitData}
+ * @see {DOpusScriptCommand}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:scriptfaytcommand
  */
 interface DOpusScriptFAYTCommand {
 	/**
@@ -6362,6 +8059,10 @@ interface DOpusScriptFAYTCommand {
 
 /**
  * The ScriptFAYTCommandData object is passed to the script-defined entry points for any script add-ins that extend the FAYT field. The method name for these events is defined by the script itself, but generically it's referred to as OnScriptFAYTCommand.
+ *
+ * @see {DOpusScriptFAYTCommand}
+ * @see {DOpusTab}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:scriptfaytcommanddata
  */
 interface DOpusScriptFAYTCommandData {
 	/**
@@ -6388,7 +8089,7 @@ interface DOpusScriptFAYTCommandData {
 	/**
 	 * If set to True this is a hint that you should update the suggestions list via the @see Tab.UpdateFAYTSuggestions method.
 	 */
-	readonly suggest: bool;
+	readonly suggest: boolean;
 
 	/**
 	 * Provides the key that initially triggered the FAYT in this mode.
@@ -6406,6 +8107,7 @@ interface DOpusScriptFAYTCommandData {
  * @see {DOpusScriptInitData}
  * @see {DOpusScript}
  * @see {DOpusOnInit}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:scriptconfig
  */
 interface DOpusScriptConfig {
 	/**
@@ -6428,6 +8130,7 @@ interface DOpusScriptConfig {
 /**
  * The ScriptInitData object is passed to the OnInit event in a script add-in . The script should initialize the various properties to identify itself, and can optionally add internal commands using the AddCommand method, and custom columns using the AddColumn method, before returning.
  * @see {DOpusOnInit}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:scriptinitdata
  */
 interface DOpusScriptInitData {
 
@@ -6531,6 +8234,7 @@ declare var ScriptInitData: DOpusScriptInitData;
 /**
  * The ScriptStrings object is returned by the DOpus .strings property. It lets you access any strings defined via string resources .
  * @see {DOpusConstructor}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:scriptstrings
  */
 interface DOpusScriptStrings {
 
@@ -6557,6 +8261,9 @@ interface DOpusScriptStrings {
  * The ShellProperty object represents a shell property - an item of metadata for a file or folder that comes from Windows or third-party extensions (as opposed to metadata from Opus's native metadata system).
  *
  * The FSUtil.GetShellPropertyList method lets you retrieve a list of available shell properties. You can then use FSUtil.GetShellProperty or Item.ShellProp to retrieve the value of a property for a particular file.
+ *
+ * @see {DOpusFSUtil}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:shellproperty
  */
 interface DOpusShellProperty {
 
@@ -6595,6 +8302,7 @@ interface DOpusShellProperty {
 /**
  * If a script add-in implements the OnShutdown event, the method receives a ShutdownData object when invoked on Opus shutdown.
  * @see {DOpusOnShutdown}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:shutdowndata
  */
 interface DOpusShutdownData {
 
@@ -6615,8 +8323,304 @@ interface DOpusShutdownData {
 }
 
 /**
+ * Allows a dynamic button context callback to specify its state.
+ *
+ * @see {DOpusButtonContextData}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:buttoncontext
+ */
+interface DOpusButtonContext {
+
+	/**
+	 * Whether the button is checked.
+	 */
+	checked: boolean;
+
+	/**
+	 * Whether the button is disabled.
+	 */
+	disabled: boolean;
+
+	/**
+	 * Whether the button uses radio-style selection.
+	 */
+	radio: boolean;
+
+}
+
+/**
+ * Data supplied to a dynamic button context callback.
+ *
+ * @see {DOpusButtonContext}
+ * @see {DOpusButtonData}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:buttoncontextdata
+ */
+interface DOpusButtonContextData {
+
+	/**
+	 * Arguments supplied to the command.
+	 */
+	readonly args: DOpusArgs;
+
+	/**
+	 * Invoking command line.
+	 */
+	readonly cmdline: string;
+
+	/**
+	 * Mutable button state.
+	 */
+	readonly ctx: DOpusButtonContext;
+
+	/**
+	 * Invoked callback name.
+	 */
+	readonly method: string;
+
+	/**
+	 * Associated Lister, or zero.
+	 */
+	readonly lister: DOpusLister | 0;
+
+	/**
+	 * Associated viewer, or zero.
+	 */
+	readonly viewer: DOpusViewer | 0;
+
+}
+
+/**
+ * Properties of a dynamically generated button. Some properties apply only to particular button types.
+ *
+ * @see {DOpusAddButtonHelper}
+ * @see {DOpusButtonContextData}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:buttondata
+ */
+interface DOpusButtonData {
+
+	/**
+	 * Background colour.
+	 */
+	backcol: string;
+
+	/**
+	 * Description or tooltip.
+	 */
+	desc: string;
+
+	/**
+	 * Primary button image.
+	 */
+	image: string | DOpusImage;
+
+	/**
+	 * Secondary button image.
+	 */
+	image2: string;
+
+	/**
+	 * Button label.
+	 */
+	label: string;
+
+	/**
+	 * Suppresses highlighting.
+	 */
+	nohighlight: boolean;
+
+	/**
+	 * Suppresses the label when shown in a tab context.
+	 */
+	notablabel: boolean;
+
+	/**
+	 * Adds a separator.
+	 */
+	separator: boolean;
+
+	/**
+	 * Image display mode.
+	 */
+	showimage: boolean | 'dual' | 'large' | 'largedual';
+
+	/**
+	 * Label display mode.
+	 */
+	showlabel: boolean | 'left' | 'right' | 'top' | 'bottom';
+
+	/**
+	 * Text colour.
+	 */
+	textcol: string;
+
+	/**
+	 * Initial checked state (normal or menu button).
+	 */
+	checked: boolean;
+
+	/**
+	 * Initial disabled state (normal or menu button).
+	 */
+	disabled: boolean;
+
+	/**
+	 * Command or script text (normal or menu button).
+	 */
+	func: string;
+
+	/**
+	 * Function type (normal or menu button).
+	 */
+	type: '' | 'batch' | 'script' | 'wsl';
+
+	/**
+	 * Radio-style selection (normal or menu button).
+	 */
+	radio: boolean;
+
+	/**
+	 * Menu arrow style.
+	 */
+	arrow: boolean | 'normal' | 'slim';
+
+	/**
+	 * Child button builder for menus.
+	 */
+	readonly children: DOpusAddButtonHelper;
+
+	/**
+	 * Child image display mode.
+	 */
+	childimages: 'off' | 'on' | 'large';
+
+	/**
+	 * Menu minimization setting.
+	 */
+	minimize: boolean;
+
+	/**
+	 * Menu pop-out direction.
+	 */
+	popout: string;
+
+	/**
+	 * Always enable a menu button.
+	 */
+	alwaysenable: boolean;
+
+	/**
+	 * Right-button menu behaviour.
+	 */
+	holdright: boolean;
+
+	/**
+	 * Pop out a menu button on hover.
+	 */
+	hoverpopout: boolean;
+
+	/**
+	 * Derive three-button state from a child.
+	 */
+	dynamicfromchild: boolean;
+
+}
+
+/**
+ * Certificate information returned by a Signature object.
+ * @see {DOpusSignature}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:signature
+ */
+interface DOpusCertInfo {
+
+	/**
+	 * Certificate issuer.
+	 */
+	readonly issuer: string;
+
+	/**
+	 * Serial number as text.
+	 */
+	readonly serial: string;
+
+	/**
+	 * Serial number as raw bytes.
+	 */
+	readonly serialdata: DOpusBlob;
+
+	/**
+	 * Certificate subject.
+	 */
+	readonly subject: string;
+
+	/**
+	 * Whether the certificate information is valid.
+	 */
+	readonly valid: boolean;
+
+}
+
+/**
+ * Authenticode signature information from FSUtil.GetSignature.
+ * @see {DOpusFSUtil}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:signature
+ */
+interface DOpusSignature {
+
+	/**
+	 * Issuer certificate information.
+	 */
+	readonly certissuer: DOpusCertInfo;
+
+	/**
+	 * Signer certificate information.
+	 */
+	readonly certsigner: DOpusCertInfo;
+
+	/**
+	 * Timestamp certificate information, if present.
+	 */
+	readonly certtimestamp?: DOpusCertInfo;
+
+	/**
+	 * Additional information URL.
+	 */
+	readonly moreinfo: string;
+
+	/**
+	 * Signed program name.
+	 */
+	readonly progname: string;
+
+	/**
+	 * Publisher URL.
+	 */
+	readonly publink: string;
+
+	/**
+	 * Whether the signature is self-signed.
+	 */
+	readonly selfsigned: boolean;
+
+	/**
+	 * Signing timestamp, when available.
+	 */
+	readonly timestamp?: Date;
+
+	/**
+	 * Whether the signature has a timestamp.
+	 */
+	readonly timestamped: boolean;
+
+	/**
+	 * Whether the signature is valid.
+	 */
+	readonly valid: boolean;
+
+}
+
+/**
  * A SmartFavorite object represents an entry for a folder in the SmartFavorites table. It is retrieved by enumerating or indexing the SmartFavorites object.
  * @see {DOpusSmartFavorites}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:smartfavorite
  */
 interface DOpusSmartFavorite {
 
@@ -6640,6 +8644,7 @@ interface DOpusSmartFavorite {
 /**
  * The SmartFavorites object lets you query the contents of the SmartFavorites table. It is retrieved from the DOpus .smartfavorites property.
  * @see {DOpusConstructor}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:smartfavorites
  *
  * @returns {DOpusSmartFavorite} You can enumerate the SmartFavorites object to retrieve individual SmartFavorite objects.
  */
@@ -6660,6 +8665,7 @@ interface DOpusSmartFavorites extends DOpusSmartFavorite {
 /**
  * The SortOrder object is returned by the Format .manual_sort_order property if manual sort mode is active. It lets you query and modify the sort order.
  * @see {DOpusFormat}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:sortorder
  */
 interface DOpusSortOrder {
 
@@ -6683,6 +8689,7 @@ interface DOpusSortOrder {
 /**
  * If a script add-in implements the OnSourceDestChange event, the method receives a SourceDestData object to indicate which tab's state changed.
  * @see {DOpusOnSourceDestChange}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:sourcedestdata
  */
 interface DOpusSourceDestData {
 
@@ -6713,13 +8720,64 @@ interface DOpusSourceDestData {
 }
 
 /**
+ * Folder-specific metadata. The available fields depend on the folder type.
+ *
+ * @see {DOpusMetadata}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:specialmeta
+ */
+interface DOpusSpecialMeta {
+
+	/**
+	 * Collection-specific date added; Date type inferred from the example in the manual.
+	 */
+	readonly dateadded?: Date;
+
+	/**
+	 * Other folder-specific metadata; no fixed field list is documented.
+	 */
+	readonly [property: string]: unknown;
+
+}
+
+/**
  * If a script add-in implements the OnStartup event, the method receives a StartupData object when Opus starts up.
  *
  * This object currently has no defined methods or properties.
  *
  * @see {DOpusOnStartup}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:startupdata
  */
 interface DOpusStartupData {
+
+}
+
+/**
+ * Definition of a stored search query.
+ *
+ * @see {DOpusItem}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:storedquery
+ */
+interface DOpusStoredQuery {
+
+	/**
+	 * Automatic update setting.
+	 */
+	autoupdate: boolean;
+
+	/**
+	 * Search engine and optional comma-separated flags.
+	 */
+	engine: string;
+
+	/**
+	 * Search locations; element representation is not specified in the manual.
+	 */
+	paths: DOpusVector<DOpusPath | string>;
+
+	/**
+	 * Search expression.
+	 */
+	query: string;
 
 }
 
@@ -6729,6 +8787,7 @@ interface DOpusStartupData {
  * You can create a new StringSet using the DOpusFactory object. A StringSet can be either case-sensitive ("cat" and "CAT" would be treated as two different strings) or case-insensitive.
  *
  * @see {DOpusVector}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:stringset
  */
 interface DOpusStringSet {
 
@@ -6755,7 +8814,7 @@ interface DOpusStringSet {
 	/**
 	 * Copies the contents of another StringSet to this one. You can also pass an array of strings or Vector object.
 	 */
-	assign(from?: DOpusStringSet): void;
+	assign(from?: DOpusStringSet | string[] | DOpusVector<string>): void;
 
 	/**
 	 * Clears the contents of the StringSet.
@@ -6765,17 +8824,17 @@ interface DOpusStringSet {
 	/**
 	 * Erases the string if it exists in the set.
 	 */
-	erase(): void;
+	erase(value: string): void;
 
 	/**
 	 * Returns True if the specified string exists in the set.
 	 */
-	exists(): boolean;
+	exists(value: string): boolean;
 
 	/**
 	 * Inserts the string into the set if it doesn't already exist. Returns True if successful.
 	 */
-	insert(): boolean;
+	insert(value: string): boolean;
 
 	/**
 	 * Merges the contents of another StringSet with this one.
@@ -6789,6 +8848,10 @@ interface DOpusStringSet {
  * A StringTools object provides several utility methods for encoding and decoding strings. For example, you can use a StringTools object to Base64-encode a chunk of data, or decode a UTF-8 encoded message header.
  *
  * You can obtain a StringTools object using the DOpusFactory.StringTools method.
+ *
+ * @see {DOpusFactoryConstructor}
+ * @see {DOpusBlob}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:stringtools
  */
 interface DOpusStringTools {
 
@@ -6891,6 +8954,7 @@ interface DOpusStringTools {
 /**
  * If a script add-in implements the OnStyleSelected event, the method receives a StyleSelectedData object when the user chooses a new Lister style .
  * @see {DOpusOnStyleSelected}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:styleselecteddata
  */
 interface DOpusStyleSelectedData {
 
@@ -6918,13 +8982,14 @@ interface DOpusStyleSelectedData {
 /**
  * The SysInfo object is created by the DOpusFactory .SysInfo method. It lets scripts access miscellaneous system information that may not be otherwise easy to obtain from a script.
  * @see {DOpusFactory}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:sysinfo
  */
 interface DOpusSysInfo {
 
 	/**
 	 * Allows you to test if a named process is currently running, and returns the process's ID if so. If the process isn't running 0 is returned. You can use wildcards or (by prefixing the pattern with regex:) regular expressions.
 	 */
-	findProcess(string): number;
+	findProcess(name: string): number;
 
 	/**
 	 * If called with no arguments, returns a Vector of Rect objects which provide information about the positions and sizes of the display monitors in the system.
@@ -6977,11 +9042,32 @@ interface DOpusSysInfo {
 }
 
 /**
+ * Data passed to OnSystemSettingChange.
+ *
+ * @see {DOpusScript}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:systemsettingchangedata
+ */
+interface DOpusSystemSettingChangeData {
+
+	/**
+	 * Setting category.
+	 */
+	readonly type: 'theme' | 'colorset' | 'environment' | 'dwmcomposition' | 'dwmcolorization' | 'intl' | 'userinteractionmode' | 'spacingscheme' | 'windowmetrics';
+
+	/**
+	 * Setting name where supplied by the event.
+	 */
+	readonly name?: string;
+
+}
+
+/**
  * The Tab object represents a folder tab in a Lister (even if the tab control isn't currently displayed, a Lister always has at least one open tab). You can obtain a collection of Tab objects from a Lister object. Tab objects are also used with the Command and Func objects, and if a command results in new tabs being opened, the Results object.
  * @see {DOpusLister}
  * @see {DOpusCommand}
  * @see {DOpusFunc}
  * @see {DOpusResults}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:tab
  */
 interface DOpusTab {
 
@@ -6990,12 +9076,12 @@ interface DOpusTab {
 	 *
 	 * Note: The first time a script accesses this property (and all the other properties that return an Item collection), a snapshot is taken of all the appropriate items. If the script then makes changes to those items (e.g. by creating a new file, modifying the selection, etc), these changes will not be reflected by the collection. To re-synchronize the collection call the Update method on the collection.
 	 */
-	readonly all: DOpusItem;
+	readonly all: DOpusItems;
 
 	/**
 	 * Returns a collection of Path objects that represents the paths in the "backward" history list for this tab (i.e. the folders you would get to by clicking the Back button).
 	 */
-	readonly backlist: DOpusPath;
+	readonly backlist: DOpusCollection<DOpusPath>;
 
 	/**
 	 * Returns the tab's assigned color (if one has been assigned via, for example, the Go TABCOLOR command). The color is returned as a string in R,G,B format.
@@ -7010,7 +9096,7 @@ interface DOpusTab {
 	/**
 	 * Returns a collection of Item objects that represents all the folders currently displayed in this tab.
 	 */
-	readonly dirs: DOpusItem;
+	readonly dirs: DOpusItems;
 
 	/**
 	 * Returns True if the tab is marked as dirty, indicating its list of contents may be out of date. This can happen if the tab is in the background and the user has turned off the Preferences / Folder Tabs / Options / Process file changes in background tabs option.
@@ -7025,12 +9111,12 @@ interface DOpusTab {
 	/**
 	 * Returns a collection of FileGroup objects that represents all the file groups in the tab (when the tab is grouped). You can use the format.group_by property to test if the tab is grouped or not.
 	 */
-	readonly filegroups: DOpusFileGroup;
+	readonly filegroups: DOpusCollection<DOpusFileGroup>;
 
 	/**
 	 * Returns a collection of Item objects that represents all the files currently displayed in this tab.
 	 */
-	readonly files: DOpusItem;
+	readonly files: DOpusItems;
 
 	/**
 	 * Returns a Format object representing the current folder format in this tab.
@@ -7040,22 +9126,22 @@ interface DOpusTab {
 	/**
 	 * Returns a collection of Path objects that represents the paths in the "forward" history list for this tab (i.e. the folders you would get to by clicking the Forward button).
 	 */
-	readonly forwardlist: DOpusPath;
+	readonly forwardlist: DOpusCollection<DOpusPath>;
 
 	/**
 	 * Returns a collection of Item objects that represents all the files and folders currently hidden from this tab.
 	 */
-	readonly hidden: DOpusItem;
+	readonly hidden: DOpusItems;
 
 	/**
 	 * Returns a collection of Item objects that represents all the folders currently hidden from this tab.
 	 */
-	readonly hidden_dirs: DOpusItem;
+	readonly hidden_dirs: DOpusItems;
 
 	/**
 	 * Returns a collection of Item objects that represents all the files currently hidden from this tab
 	 */
-	readonly hidden_files: DOpusItem;
+	readonly hidden_files: DOpusItems;
 
 	/**
 	 * Returns the current assigned tab label. Note that this may be an empty string if no custom label has been assigned. The displayed_label property returns the currently displayed label in all cases.
@@ -7065,7 +9151,7 @@ interface DOpusTab {
 	/**
 	 * If this tab is linked to another tab, returns a Tab object representing the linked tab. If this tab is not linked this property returns 0.
 	 */
-	readonly linktab: DOpusTab;
+	readonly linktab: DOpusTab | 0;
 
 	/**
 	 * Returns a Lister object representing the parent Lister that owns this tab.
@@ -7100,17 +9186,17 @@ interface DOpusTab {
 	/**
 	 * Returns a collection of Item objects that represents all the selected files and folders currently displayed in this tab. Note that if checkbox mode is turned on in the tab, this will be a collection of checked items rather than selected.
 	 */
-	readonly selected: DOpusItem;
+	readonly selected: DOpusItems;
 
 	/**
 	 * Returns a collection of Item objects that represents all the selected folders currently displayed in this tab.
 	 */
-	readonly selected_dirs: DOpusItem;
+	readonly selected_dirs: DOpusItems;
 
 	/**
 	 * Returns a collection of Item objects that represents all the selected files currently displayed in this tab
 	 */
-	readonly selected_files: DOpusItem;
+	readonly selected_files: DOpusItems;
 
 	/**
 	 * Returns a TabStats object that provides various information about the tab, including the number of files, number of selected files, total size of selected files, etc. The "selected" counts provided by this object take checkbox mode into account (that is, if checkbox mode is currently turned on, the counts will be for checked files rather than for selected files).
@@ -7149,7 +9235,7 @@ interface DOpusTab {
 	 *
 	 * If no focus item exists, or if the focus item is a special file or folder, such as This PC, which cannot be represented by an Item object, then this method does not return an object. (In JScript, test if the result == null and in VBScript test if the result is nothing.)
 	 */
-	getFocusItem(): DOpusItem;
+	getFocusItem(): DOpusItem | null;
 
 	/**
 	 * When a script accesses particular properties of a Tab object, a snapshot is taken of the tab's state. For example, if you ask for the selected_files property, the list of selected files is calculated and then stored in memory. This can speed things up, and also means you don't have to worry about the list changing under you as you work through it. If the script then makes changes to the tab (e.g. it selects files, creates a new folder, etc.), these changes will not be reflected by the cached snapshot(s) if you access the same properties on the same tab object again. To clear the cached snapshots and re-synchronize the object with the tab's current state, call the Tab.Update method.
@@ -7162,7 +9248,42 @@ interface DOpusTab {
 	 * When providing a Map each key represents the text that will be inserted if selected by the user, and the value represents a hint or description that's shown in a separate column in the suggestion list.
 	 * When providing an array or Vector of strings, you can provide the second column description by tab-separating it from the main value.
 	 */
-	updateFAYTSuggestions(params?: [string] | DOpusVector<string> | DOpusMap ): void;
+	updateFAYTSuggestions(params?: string[] | DOpusVector<string> | DOpusMap, sort?: boolean): void;
+
+	/**
+	 * Whether the tab is the destination.
+	 */
+	readonly dest: boolean;
+
+	/**
+	 * Items with highlighted columns.
+	 */
+	readonly highlighted: DOpusItems;
+
+	/**
+	 * Unresolved file display items.
+	 */
+	readonly unresolved: DOpusUnresolvedFiles;
+
+	/**
+	 * Items in unsorted order.
+	 */
+	readonly unsorted: DOpusUnsortedFiles;
+
+	/**
+	 * Clears the FAYT field.
+	 */
+	clearFAYT(): void;
+
+	/**
+	 * Closes the FAYT field.
+	 */
+	closeFAYT(): void;
+
+	/**
+	 * Displays a tab notification, for example in the status bar.
+	 */
+	notify(type: string, msg: string, timeout?: number): boolean;
 
 }
 
@@ -7171,6 +9292,7 @@ declare var Tab: DOpusTab;
 /**
  * If a script add-in implements the OnTabClick event, the method receives a TabClickData object when a tab is clicked with a qualifier key held down.
  * @see {DOpusOnTabClick}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:tabclickdata
  */
 interface DOpusTabClickData {
 
@@ -7193,6 +9315,7 @@ interface DOpusTabClickData {
 /**
  * The TabGroup object represents a folder tab group or a folder into which other tab groups can be organized. Individual TabGroup objects can be accessed or enumerated from the TabGroups object.
  * @see {DOpusTabGroups}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:tabgroup
  */
 interface DOpusTabGroup {
 
@@ -7281,6 +9404,7 @@ interface DOpusTabGroup {
  * The TabGroups object is a collection of TabGroup objects; you can enumerate it to discover the top-level tab groups and folders. Folders can also be enumerated to discover the tab groups and folders they contain, and so on.
  *
  * @see {DOpusConstructor}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:tabgroups
  */
 interface DOpusTabGroups {
 
@@ -7342,6 +9466,7 @@ interface DOpusTabGroups {
 /**
  * The TabGroupTabEntry object represents a single folder tab . The folder tabs in a tab group can be enumerated via the TabGroupTabList object.
  * @see {DOpusTabGroupTabList}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:tabgrouptabentry
  */
 interface DOpusTabGroupTabEntry {
 
@@ -7393,6 +9518,7 @@ interface DOpusTabGroupTabEntry {
  * The TabGroupsTabList object is a collection of TabGroupTabEntry objects; you can enumerate it to discover each folder tab.
  *
  * @see {DOpusTabGroup}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:tabgrouptablist
  */
 interface DOpusTabGroupTabList {
 
@@ -7426,6 +9552,7 @@ interface DOpusTabGroupTabList {
 /**
  * The TabStats object provides various information and statistics about the current folder displayed in a tab. Note that the Tab object provides two versions of this object. Tab.selstats takes Checkbox Mode into account, and in this mode the values of the "checked" and the "selected" properties will be the same. If the object was retrieved via Tab.stats and the file display is in Checkbox Mode, the two sets of properties will be different.
  * @see {DOpusTab}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:tabstats
  */
 interface DOpusTabStats {
 
@@ -7578,6 +9705,10 @@ interface DOpusTabStats {
  * * When retrieved from the Lister .toolbars property, it represents an instance of a toolbar in that particular Lister.
  *
  * @returns {string} Returns the name of the toolbar.
+ *
+ * @see {DOpusToolbars}
+ * @see {DOpusLister}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:toolbar
  */
 interface DOpusToolbar extends String {
 
@@ -7620,6 +9751,7 @@ interface DOpusToolbar extends String {
 /**
  * The Toolbars object lets you enumerate all the defined toolbars in your Directory Opus configuration (whether currently turned on or not). It's retrieved using the DOpus .Toolbars method.
  * @see {DOpusConstructor}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:toolbars
  *
  * @returns {DOpusToolbar} Returns a collection of Toolbar objects that you can enumerate.
  */
@@ -7651,6 +9783,7 @@ interface DOpusToolbars extends DOpusToolbar {
  * You can create a new UnorderedSet using the DOpusFactory object.
  *
  * @see {DOpusVector}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:unorderedset
  */
 interface DOpusUnorderedSet {
 
@@ -7707,8 +9840,136 @@ interface DOpusUnorderedSet {
 }
 
 /**
+ * Access to the unresolved items in a file display.
+ *
+ * @see {DOpusUnsortedFiles}
+ * @see {DOpusItems}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:unresolvedfiles
+ */
+interface DOpusUnresolvedFiles {
+
+	/**
+	 * Items in the all subset.
+	 */
+	readonly all: DOpusItems;
+
+	/**
+	 * Items in the dirs subset.
+	 */
+	readonly dirs: DOpusItems;
+
+	/**
+	 * Items in the files subset.
+	 */
+	readonly files: DOpusItems;
+
+	/**
+	 * Items in the hidden subset.
+	 */
+	readonly hidden: DOpusItems;
+
+	/**
+	 * Items in the hidden dirs subset.
+	 */
+	readonly hidden_dirs: DOpusItems;
+
+	/**
+	 * Items in the hidden files subset.
+	 */
+	readonly hidden_files: DOpusItems;
+
+	/**
+	 * Items in the highlighted subset.
+	 */
+	readonly highlighted: DOpusItems;
+
+	/**
+	 * Items in the selected subset.
+	 */
+	readonly selected: DOpusItems;
+
+	/**
+	 * Items in the selected dirs subset.
+	 */
+	readonly selected_dirs: DOpusItems;
+
+	/**
+	 * Items in the selected files subset.
+	 */
+	readonly selected_files: DOpusItems;
+
+}
+
+/**
+ * Access to the unsorted items in a file display.
+ *
+ * @see {DOpusTab}
+ * @see {DOpusUnresolvedFiles}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:unsortedfiles
+ */
+interface DOpusUnsortedFiles {
+
+	/**
+	 * Items in the all subset.
+	 */
+	readonly all: DOpusItems;
+
+	/**
+	 * Items in the dirs subset.
+	 */
+	readonly dirs: DOpusItems;
+
+	/**
+	 * Items in the files subset.
+	 */
+	readonly files: DOpusItems;
+
+	/**
+	 * Items in the hidden subset.
+	 */
+	readonly hidden: DOpusItems;
+
+	/**
+	 * Items in the hidden dirs subset.
+	 */
+	readonly hidden_dirs: DOpusItems;
+
+	/**
+	 * Items in the hidden files subset.
+	 */
+	readonly hidden_files: DOpusItems;
+
+	/**
+	 * Items in the highlighted subset.
+	 */
+	readonly highlighted: DOpusItems;
+
+	/**
+	 * Items in the selected subset.
+	 */
+	readonly selected: DOpusItems;
+
+	/**
+	 * Items in the selected dirs subset.
+	 */
+	readonly selected_dirs: DOpusItems;
+
+	/**
+	 * Items in the selected files subset.
+	 */
+	readonly selected_files: DOpusItems;
+
+	/**
+	 * Items without resolved metadata.
+	 */
+	readonly unresolved: DOpusUnresolvedFiles;
+
+}
+
+/**
  * The Var object represents an individual user or script-defined variable. Individual Var objects can be accessed or enumerated from the Vars object.
  * @see {DOpusVars}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:var
  *
  * The default value of the Var object returns the value of the variable itself, with one exception. If the Var object is being accessed as part of an enumeration of the Vars collection, the default value returns the variable name.
  *
@@ -7756,6 +10017,10 @@ interface DOpusVar extends String {
 type DOpusVarWithoutDelete = new() => { [P in Exclude<keyof DOpusVar, 'delete'>] : DOpusVar[P] };
 /**
  * The Vars object represents a collection of user and script-defined variables. There are a number of different sets of variables, with differing scopes. Some sets support persistent variables, that are saved and re-loaded from one session to the other.
+ *
+ * @see {DOpusVar}
+ * @see {DOpusScript}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:vars
  */
 interface DOpusVars extends DOpusVarWithoutDelete {
 
@@ -7780,6 +10045,11 @@ interface DOpusVars extends DOpusVarWithoutDelete {
 	 * You can store any type of variable in a Vars collection, although not all types can be saved to disk. If you want your variable to be persistent you should only use bool, int, string, date, currency or a Vector of those types.
 	 */
 	set(name?: string, value?: any): void;
+	/**
+	 * Capitalized COM method spelling for JScript reserved-word compatibility.
+	 */
+	Delete(name: string): void;
+
 }
 
 /**
@@ -7789,7 +10059,10 @@ interface DOpusVars extends DOpusVarWithoutDelete {
  *
  * Note that in JScript you can access an element using square brackets (just like an array) or parentheses (as if it was a function parameter). In other languages, like VBScript, you can only use parentheses.
  *
- * You can create a new Vector using the DOpusFactory .Vector method.
+ * You can create a new Vector using the DOpusFactory.Vector method.
+ *
+ * @see {DOpusFactoryConstructor}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:vector
  */
 interface DOpusVector<T> {
 
@@ -7839,12 +10112,12 @@ interface DOpusVector<T> {
 	 *
 	 * In JScript you can pass a standard array to this method to copy the array into a Vector.
 	 */
-	assign(from?: DOpusVector<any> | any[], start?: number, end?: number): void;
+	assign(from?: DOpusVector<T> | any[], start?: number, end?: number): void;
 
 	/**
 	 * Returns the last element in the Vector.
 	 */
-	back(): any;
+	back(): T;
 
 	/**
 	 * Clears the contents of the Vector.
@@ -7864,7 +10137,7 @@ interface DOpusVector<T> {
 	/**
 	 * Returns the first element in the Vector.
 	 */
-	front(): any;
+	front(): T;
 
 	/**
 	 * Inserts the provided value at the specified position.
@@ -7879,7 +10152,7 @@ interface DOpusVector<T> {
 	/**
 	 * Adds the provided value to the end of the Vector.
 	 */
-	push_back(value?: any): void;
+	push_back(value: T): void;
 
 	/**
 	 * Reserves space in the Vector for the specified number of elements (increases its capacity, although the count of elements remains unchanged).
@@ -7913,6 +10186,7 @@ interface DOpusVector<T> {
 /**
  * The Version object is retrieved from the DOpus .version property. It provides information about the current version of Directory Opus.
  * @see {DOpusConstructor}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:version
  *
  * @returns {string} Full version string (as shown in the About dialog).
  */
@@ -7948,6 +10222,7 @@ interface DOpusVersion extends String {
 /**
  * The VideoMeta object is retrieved from the Metadata .video or Metadata .video_text properties. It provides access to metadata relating to movie files.
  * @see {DOpusMetadata}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:videometa
  */
 interface DOpusVideoMeta {
 
@@ -8098,6 +10373,7 @@ interface DOpusVideoMeta {
  * @see {DOpusConstructor}
  * @see {DOpusClickData}
  * @see {DOpusfunc}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:viewer
  */
 interface DOpusViewer {
 
@@ -8114,7 +10390,7 @@ interface DOpusViewer {
 	/**
 	 * Returns a collection of Item objects representing the images in the viewer's list.
 	 */
-	readonly files: DOpusItem;
+	readonly files: DOpusItems;
 
 	/**
 	 * Returns True if the viewer is currently the foreground (active) window in the system.
@@ -8188,7 +10464,7 @@ interface DOpusViewer {
 	/**
 	 * Adds the specified file to the viewer's current list of files. You can either pass a string or a Path object to indicate the file to add to the list. By default the file will be added to the end of the list, unless you specify a 0-based index as the second argument.
 	 */
-	addFile(filepath?: string, index?: number): void;
+	addFile(filepath?: string | DOpusPath, index?: number): void;
 
 	/**
 	 * Runs a command in the context of this viewer window. You can either pass a string or a Command object.
@@ -8202,7 +10478,7 @@ interface DOpusViewer {
 	/**
 	 * Removes the specified file from the viewer's current list of files. You can either pass the 0-based index of the file to remove, or the filepath (either as a string or a Path object).
 	 */
-	removeFile(index?: number, filepath?: string): void;
+	removeFile(indexOrPath: number | string | DOpusPath): void;
 
 	/**
 	 * Used to change how the viewer window is grouped with other Opus windows on the taskbar. Specify a group name to move the window into an alternative group, or omit the group argument to reset back to the default group. If one or more windows are moved into the same group, they will be grouped together, separate from other the default group.
@@ -8213,11 +10489,47 @@ interface DOpusViewer {
 	 */
 	setTaskbarGroup(group?: string): boolean;
 
+	/**
+	 * ID of the virtual desktop containing this viewer.
+	 */
+	readonly desktop: string;
+
+	/**
+	 * Unique viewer instance ID.
+	 */
+	readonly id: number;
+
+	/**
+	 * Lister associated with this viewer, if it still exists.
+	 */
+	readonly parentLister: DOpusLister;
+
+	/**
+	 * Whether the viewer is linked to its parent Lister.
+	 */
+	readonly parentListerLinked: boolean;
+
+	/**
+	 * Variables local to this viewer.
+	 */
+	readonly vars: DOpusVars;
+
+	/**
+	 * Tests whether the viewer is on the current virtual desktop.
+	 */
+	isOnCurrentDesktop(): boolean;
+
+	/**
+	 * Moves the viewer to a virtual desktop.
+	 */
+	moveToDesktop(desktop: string): boolean;
+
 }
 
 /**
  * If a script implements the OnViewerEvent event, it receives a ViewerEventData object whenever certain events occur in a standalone image viewer .
  * @see {DOpusOnViewerEvent}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:viewereventdata
  */
 interface DOpusViewerEventData {
 
@@ -8272,6 +10584,7 @@ type DOpusViewerWithoutLastActive = new() => { [P in Exclude<keyof DOpusViewer, 
 /**
  * The Viewers object is a collection of all currently open standalone image viewers . It can be obtained via the DOpus .viewers property.
  * @see {DOpusConstructor}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:viewers
  *
  * @returns {DOpusViewer} Lets you enumerate the currently open viewers.
  */
@@ -8294,6 +10607,9 @@ type StringWithoutMatch = new() => { [P in Exclude<keyof String, 'match'>] : Str
  * You can create a Wild object using the FSUtil.NewWild method. To use the Wild object, you must first give it the pattern to match against (this step is called "parsing the pattern"). You can do this when it is created or later on using the Parse method. Once the object has a pattern you can call the Match method to test a string against the pattern.
  *
  * @returns {string} Returns the current pattern in the Wild object
+ *
+ * @see {DOpusFSUtil}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:wild
  */
 interface DOpusWild extends StringWithoutMatch {
 
@@ -8333,6 +10649,7 @@ interface DOpusWild extends StringWithoutMatch {
 /**
  * The WinVer object is retrieved from the Version .winver property. It provides information about the current version of Windows.
  * @see {DOpusVersion}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:winver
  *
  * @returns {string} Full Windows version string.
  */
@@ -8403,10 +10720,23 @@ interface DOpusWinVer extends String {
 	 */
 	readonly win10OrBetter: boolean;
 
+	/**
+	 * Whether Windows 11 is running.
+	 */
+	readonly win11: boolean;
+
+	/**
+	 * Whether Windows 11 or later is running.
+	 */
+	readonly win11OrBetter: boolean;
+
 }
 
 /**
  *  A script add-in can monitor file and folder changes by implementing the OnFilesystemChange event and calling the FSUtil.WatchChanges method to establish monitoring.
+ *
+ * @see {DOpusFSUtil}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:filesystemchangedata
  */
 interface DOpusFilesystemChangeData {
 	/**
@@ -8414,3 +10744,136 @@ interface DOpusFilesystemChangeData {
 	 */
 	id: string;
 }
+
+
+/**
+ *  The HTTPRequest object lets you easily send an asynchronous HTTP request to a remote webserver and receive and process the response.
+ *
+ * This object is created via the Dialog object's NewHTTPReq method, and so requires a Script Dialog in order to use. The dialog also must be detached.
+ *
+ * The general process to use this object is as follows:
+ *
+ * 1. Create the HTTPRequest object
+ * 2. Add any required headers
+ * 3. Add POST data or GET query name/value pairs as required
+ * 4. Send the request
+ * 5. Process "http" events in your message loop
+ * 6. Read any returned data when you get a "data" event.
+ *
+ * @see {DOpusDialog}
+ * @see {DOpusMsg}
+ * @see https://docs.dopus.com/doku.php?id=reference:scripting_reference:scripting_objects:httprequest
+ */
+interface DOpusHTTPRequest {
+	/**
+	 * When a response has been received, returns the value of the Content-Type response header.
+	 */
+	readonly contentType: string;
+	/**
+	 * Returns True when a request is complete (and all data has been received).
+	 */
+	readonly complete: boolean;
+	/**
+	 * Returns the numerical error code, if any.
+	 */
+	readonly errorCode: number;
+	/**
+	 * Returns the error message, if any.
+	 */
+	readonly errorText: string;
+	/**
+	 * Returns the ID of the request. This is assigned automatically when the request is created. You'll need this if you use more than one request at once.
+	 */
+	readonly id: number;
+	/**
+	 * Returns the HTTP response message.
+	 */
+	readonly response: string;
+	/**
+	 * Returns the HTTP response code (e.g. 200, 404).
+	 */
+	readonly responseCode: number;
+	/**
+	 * Returns the current status of the request. This is also provided via the Msg.value property when you retrieve an HTTP message in your message loop. Valid status values are: notready, ready, pending, data, complete, error, shutdown.
+	 *
+	 * A status value of "data" means the response has been received and data is available to read. A status of "complete" means the response is complete (e.g. a HEAD request won't return any data, so you'd look for "complete" in that case).
+	 */
+	readonly status: string;
+
+	/**
+	 *  Aborts the request if it hasn't yet returned any data, and removes any headers and post data that you've added.
+	 *
+	 * Calling this method resets the **HTTPRequest** object to its initial state, meaning it can be reused to send another request.
+	 */
+	abort(): void;
+
+	/**
+	 * Adds one or more headers to the HTTP request. You can either provide two strings (a name and a value), or a Map of name → value pairs to add more than one header at once.
+	 */
+	addHeader(name:string, value:string): void;
+	addHeader(headers?:DOpusMap): void;
+
+	/**
+	 *  Adds one or more name/value pairs to the request's POST data. You can either provide the name and value as two arguments, in which case you can also optionally provide a content type string. Alternatively, you can provide a Map of name → value pairs. The value of a posted data element can either be a string, or a Blob object to provide binary data.
+	 *
+	 * If you only add a single item of POST data you can leave the name empty (pass an empty string). This lets you, for example, POST data formatted as JSON - set the name to an empty string, the value to the JSON data in string form, and contenttype to `application/json`.
+	 *
+	 * If adding a Blob you can provide the filename argument which gives the receiving system a suggested filename to store the file under. You can also specify the encoding type - set to "base64" to have the Blob sent as base64-encoded data (otherwise by default it will be sent as binary). If you've encoded the data yourself you can specify another encoding type which will be passed as the value of the Content-Transfer-Encoding header.
+	 *
+	 * The data will be sent as `multipart/form-data` if you either pass a Blob object, or the Map contains more than one name/value pair.
+	 */
+	addPostData(name: string, value: string | DOpusBlob, contenttype?: string, filename?: string, encoding?: string): void;
+	addPostData(data: DOpusMap): void;
+
+	/**
+	 * Adds one or more name/value pairs to the request's QUERY data. You can either provide the name and value as two arguments, or you can provide a Map of name → value pairs. The query data will be automatically url-encoded and appended to the request string when the request is sent.
+	 */
+	addQueryData(name: string, value: any): void;
+	addQueryData(data: DOpusMap): void;
+
+	/**
+	 * Returns a Map of name → value pairs containing the response headers once the response data has been received.
+	 */
+	getResponseHeaders(): DOpusMap;
+
+	/**
+	 *  Once a response has been received (i.e. your message loop gets an "http" message with the value type set to "data"), you can call this function to read the returned data. Note that this function will block until all data is received.
+	 *
+	 * The function tries to interpret the returned data automatically based on the Content-Type header in the response. Text data wil be converted to a string if possible. Image data will be returned as Image object if it's a format that Opus recognises. Otherwise, a Blob containing the response data will be returned.
+	 */
+	readResponse(): string|DOpusImage|DOpusBlob;
+
+	/**
+	 *  Use this function instead of **readResponse** to read the raw data from the response without trying to interpret it. The data is returned as a Blob object.
+	 *
+	 * You can specify the maximum about of data to read in bytes. If the requested size is available it will be returned; otherwise the function will return immediately with as much data as possible. If you specify size as 0, or don't specify a size, then the function will block until the entire response has been received. If you specify size as -1 then the function will return as much data as possible, but won't block.
+	 */
+	readResponseData(size?: number): DOpusBlob;
+
+	/**
+	 * Sends the HTTP request to the specified webserver. The url parameter should be the full URL to retrieve (e.g. `https://www.gpsoft.com.au`). If you've added any query parameters via the **addQueryData** method these will be appended automatically.
+	 *
+	 * By default HTTP action will be chosen automatically based on the state of the object - `POST` if **addPostData** has been used, otherwise `GET`. You can override this with the optional action parameter if you like - e.g. specify `HEAD` to just retrieve the headers without any response data.
+	 */
+	sendRequest(url: string, action?: string): void;
+
+	/**
+	 * Specifies a timeout in seconds (default is 30). Functions which block like `readResponse` will timeout if a complete response is not received in time. Set to 0 for no timeout.
+	 */
+	setTimeout(seconds: number): void;
+
+	/**
+	 * Specifies the User-Agent string of the request, if requires.
+	 */
+	setUserAgent(agent: string): void;
+
+	/**
+	 * Call this to close down the request and free any associated resources. This aborts the request if it's still outstanding. Once you've called this function you can't query the request for any other data except the **complete** property.
+	 *
+	 * You don't need to call this function but if you use a lot of requests you may want to once they're completed in order to free up memory.
+	 *
+	 * Once **shutdown** has been called the request object can no longer be used. Note that messages from the request may still be in your dialog's message queue even after calling **shutdown** - best practice is to check the **complete** property before using any other methods or properties.
+	 */
+	shutdown(): void;
+}
+
